@@ -710,7 +710,7 @@
     "checkboxLivePlay": true,
     "checkboxLiveNav": true,
     "checkboxLiveVolume": true,
-    "checkboxLiveDevice": true,
+    "checkboxLiveDevice": false,
     "checkboxLiveShuffle": true,
     "checkboxLiveSongData": false,
     "checkboxLiveFilter": false,
