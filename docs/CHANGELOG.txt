@@ -1594,3 +1594,9 @@ Per workspace-wide CLAUDE.md S13a (corrected same day, direct request: "match th
 - Tested in a local browser (saved settings applied by script, plus a temporary visitor copy for the login button). Not tested: a real phone, the deployed site.
 
 2026-12-05 - Repo data cleanup: removed the non-diary playlist CSVs (only data/Exportify Export/Tingo Tango/ stays) and added .gitignore entries for them and for the raw Spotify export folders. data/listening-by-year/ was removed by mistake and restored unchanged. A script for rewriting the old history was written outside the repo; not run yet.
+
+2026-12-05 -- Highlighting the song text; loading screen leftovers
+- Artist and album could not be highlighted where the graph is drawn in front of them (the Deployed render order). Over their letters the graph canvas now lets the mouse through.
+- A drag on the title, artist or album is no longer a click on release (the title used to open Spotify); the wheel is ignored while the press is held.
+- Loading screen: the play triangle and previous / next arrows are hidden too.
+- Tested with real drags on a local server with the graph forced in front. Not tested: touch devices, the live site; the wheel block was not confirmed by a test.
