@@ -1575,3 +1575,10 @@ Per workspace-wide CLAUDE.md S13a (corrected same day, direct request: "match th
 
 2026-12-05 -- Yearly listening history CSVs published
 - Added data/listening-by-year/listening_YYYY.csv, 2012-2026 (15 files, 252994 audio plays: songs, podcasts, audiobooks), made from the Extended Streaming History JSON at the owner's request. IP address, platform, country, offline details and the private-session flag are left out; the 1142 private-session plays are included. Video history is not included. The repo is public and the live site serves these files (checked: HTTP 200). The app does not read them. The raw JSON export stays out of git.
+
+2026-12-05 -- Spotify login button, live-site gates, visitor gap closing, Click To Exit
+- Spotify Login Button, top left above Volume (src/app/loginButton.js): logged out = off state, a press opens Spotify login; logged in = on state, a press shows the account name and Log Out, closed by a press elsewhere or Escape. Own dev-panel group, Global Override tick-box, render-order entry. Volume, Play On Device and Add To Playlist move down by its height.
+- Each button group has a second, round orange checkbox right of its Enabled box (LIVE_GATES in settings.js, default on). Unticked = hidden and inactive for visitors only. The Filter group Enabled box moved into its title like the others.
+- For visitors, a button hidden by a gate or by the Deployed list leaves no gap (columns stack), whatever Stack Shown Buttons says.
+- Filter panel: Click To Exit now decides whether an outside click closes the panel (off = stays open). "Panel: Close When Clicking Elsewhere" removed.
+- Tested on a local server in a browser, dev and simulated-visitor pages. The login popup and account name were tested with window.open and Spotify replaced by stand-ins; no real Spotify login, and not tested on a phone.
