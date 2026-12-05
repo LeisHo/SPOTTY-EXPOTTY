@@ -65,7 +65,7 @@ async function boot() {
         if (st && st.extra && st.extra.customIcons) applyCustomIcons(st.extra.customIcons); // imported button icons
     }
     appStage.innerHTML = `
-        <div class="spx-app" id="spxApp">
+        <div class="spx-app spx-loading" id="spxApp">
             <canvas class="spx-bg spx-bg-prev" id="spxBgPrev"></canvas>
             <canvas class="spx-bg" id="spxBg"></canvas>
             <canvas class="spx-bg spx-bg-fx" id="spxBgFx"></canvas>
@@ -1399,8 +1399,8 @@ async function boot() {
     try { shuffleOn = localStorage.getItem('spxShuffle') === '1'; } catch (e) { /* storage blocked */ }
     const shuffleBtn = el('spxShuffle');
     function rebuildShuffle() {
-        const a = [];
-        for (let i = 0; i < songs.length; i++) if (i !== idx && songOk(i)) a.push(i);
+        const a = [], filtered = filterOn(); // once, not once per song
+        for (let i = 0; i < songs.length; i++) if (i !== idx && (!filtered || flt.passes(i))) a.push(i);
         for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
         shuffleQueue = [idx, ...a]; shufflePtr = 0;
     }
@@ -1918,7 +1918,7 @@ async function boot() {
     timeline.draw();
     // The start button appears only once loading has finished: data, saved settings and the cover image.
     {
-        const reveal = () => { if (!startedOnce) el('spxStart').hidden = false; };
+        const reveal = () => { el('spxApp').classList.remove('spx-loading'); if (!startedOnce) el('spxStart').hidden = false; };
         const img = el('spxCover').querySelector('img');
         if (img && !img.complete) { img.addEventListener('load', reveal, { once: true }); img.addEventListener('error', reveal, { once: true }); setTimeout(reveal, 4000); } else reveal();
     }

@@ -60,7 +60,12 @@ export function refresh() {
     DEFAULT_KEYS.forEach((k, ki) => {
         if (seen.has(k)) return;
         const prev = ki > 0 ? items.findIndex(it => it.key === DEFAULT_KEYS[ki - 1]) : -1;
-        items.splice(prev + 1, 0, { key: k, on: true, ...(prev >= 0 && items[prev].group ? { group: items[prev].group } : {}) });
+        // nothing before it (a new FIRST item): it goes in front of the next item of the DEFAULT order that the list has (not the first list entry that merely
+        // comes later by default), in that item's group - an ungrouped item missing from the saved top order would be drawn at the back
+        const after = prev >= 0 ? undefined : DEFAULT_KEYS.slice(ki + 1).find(a => items.some(it => it.key === a));
+        const next = after === undefined ? -1 : items.findIndex(it => it.key === after);
+        const like = items[prev >= 0 ? prev : next];
+        items.splice(prev >= 0 ? prev + 1 : Math.max(0, next), 0, { key: k, on: true, ...(like && like.group ? { group: like.group } : {}) });
         seen.add(k);
     });
     const ordered = flatten(items, parsed && parsed.groupOrder, parsed && parsed.topOrder);

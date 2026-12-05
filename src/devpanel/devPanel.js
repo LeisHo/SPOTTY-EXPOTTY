@@ -3541,8 +3541,12 @@
             if (seen.has(c.key)) return;
             const prev = ci > 0 ? out.findIndex(o => o.key === canon[ci - 1].key) : -1;
             const add = Object.assign({}, c);
-            if (prev >= 0 && out[prev].group) add.group = out[prev].group;
-            out.splice(prev + 1, 0, add);
+            // nothing before it (a new FIRST item): in front of the next one, in its group (same rule as renderOrder.js)
+            const after = prev >= 0 ? undefined : canon.slice(ci + 1).find(a => out.some(o => o.key === a.key)); // the next one of the code's order that exists
+            const next = after ? out.findIndex(o => o.key === after.key) : -1;
+            const like = out[prev >= 0 ? prev : next];
+            if (like && like.group) add.group = like.group;
+            out.splice(prev >= 0 ? prev + 1 : Math.max(0, next), 0, add);
             seen.add(c.key);
         });
         return out;
@@ -8950,6 +8954,7 @@
         findGroupContent(tab, FLB, 'renderSpottyDevControls', PSC).appendChild(createDevGroupElement(PSC, tab));
         const PSC_CONTROLS = [
             { tab, group: PSC, id: 'checkboxFilterSongCountEnabled', type: 'checkbox', label: 'Enabled', value: false },
+            { tab, group: PSC, id: 'textFilterSongCountText', type: 'text', label: 'Count Text (x = Songs Passing, y = All Songs):', value: 'x/y songs' },
             { tab, group: PSC, id: 'checkboxFilterSongCountTop', type: 'checkbox', label: 'At The Top Of The Panel (Off = At The Bottom; Always Visible Either Way)', value: false },
             { tab, group: PSC, id: 'sliderFilterSongCountFontSize', type: 'slider', label: 'Font Size (Px):', min: 6, max: 40, step: 1, value: 12 },
             { tab, group: PSC, id: 'sliderFilterSongCountOffsetX', type: 'slider', label: 'X Offset (Px):', min: -200, max: 200, step: 1, value: 0 },

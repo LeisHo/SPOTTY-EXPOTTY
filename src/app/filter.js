@@ -65,11 +65,13 @@ export function createFilter(songs, { host, onChange }) {
 
     const gateOn = {};
     let rows = null; // the panel rows, once built
+    const memo = {}; // each song's filter values, see songValue() below
     const readGates = () => {
         FEATURES.forEach(f => { gateOn[f.key] = !f.gate || !!setting(f.gate); });
         const now = !!setting('checkboxFilterIndividualArtists');
         if (now !== indiv) { // Individual Artists was toggled: the Artist Name Length slider's dataset extents change, so its range starts over
             indiv = now;
+            delete memo.la;
             const fa = FEATURES.find(x => x.key === 'la');
             ext.la = extOf(fa); range.la = ext.la.slice();
             if (rows) { rows.la.min.min = rows.la.max.min = ext.la[0]; rows.la.min.max = rows.la.max.max = ext.la[1]; }
@@ -79,17 +81,28 @@ export function createFilter(songs, { host, onChange }) {
     const narrowed = f => gateOn[f.key] && (range[f.key][0] > ext[f.key][0] || range[f.key][1] < ext[f.key][1]);
     const active = () => FEATURES.some(narrowed);
     let extra = null; // { passes(i) }: the Search panel's text filter (search.js), ANDed with the ranges
+    // passes() runs for every song, several times per slider move, and a setting() read is a DOM lookup: read the settings once per task, not once per song
+    // (measured before this: about 42,700 lookups and 300 ms for one slider move). Dropped when the current task ends, and by commit() / refresh().
+    let snap = null;
+    const snapshot = () => {
+        if (!snap) {
+            const rangesOn = !!setting('checkboxFilterButtonEnabled'); // with the Filter button off its ranges do not apply (the search still can)
+            snap = { list: rangesOn ? FEATURES.filter(narrowed) : [], hideMissing: setting('selectFilterMissing') === 'hide', extra: extra && extra.active() ? extra : null };
+            queueMicrotask(() => { snap = null; });
+        }
+        return snap;
+    };
+    // each song's value is worked out once (a date is a regex, a title length strips its decoration): every slider move asks for all of them
+    const songValue = (i, k) => { const m = memo[k] || (memo[k] = new Array(songs.length)); let v = m[i]; if (v === undefined) v = m[i] = valueOf(songs[i], k); return v; };
     function passes(i) {
-        const s = songs[i];
-        const rangesOn = !!setting('checkboxFilterButtonEnabled'); // with the Filter button off its ranges do not apply (the search still can)
-        for (const f of FEATURES) {
-            if (!rangesOn || !narrowed(f)) continue;
-            const v = valueOf(s, f.key);
-            if (v === null) { if (setting('selectFilterMissing') === 'hide') return false; continue; }
+        const c = snapshot();
+        for (const f of c.list) {
+            const v = songValue(i, f.key);
+            if (v === null) { if (c.hideMissing) return false; continue; }
             if (Array.isArray(v)) { if (!v.some(x => x >= range[f.key][0] - 1e-9 && x <= range[f.key][1] + 1e-9)) return false; continue; } // several values (Individual Artists): one artist in range is enough
             if (v < range[f.key][0] - 1e-9 || v > range[f.key][1] + 1e-9) return false;
         }
-        return !extra || extra.passes(i);
+        return !c.extra || c.extra.passes(i);
     }
     const countPassing = () => { let n = 0; for (let i = 0; i < songs.length; i++) if (passes(i)) n++; return n; };
 
@@ -174,6 +187,9 @@ export function createFilter(songs, { host, onChange }) {
     });
     if (userRect.x && userRect.x.width >= MIN_W) panel.style.setProperty('--spx-flt-userw', userRect.x.width + 'px');
     if (userRect.y && userRect.y.height >= MIN_H) panel.style.height = userRect.y.height + 'px';
+    // These sliders are not dev-panel settings: without this every move also ran the app's page-wide "a setting changed" handlers (re-apply the
+    // whole look, background, title, dev-panel visibility), which was most of the slider lag.
+    ['input', 'change'].forEach(t => panel.addEventListener(t, e => e.stopPropagation()));
     host.appendChild(panel);
     const rowsEl = panel.querySelector('.spx-flt-rows'), countEl = panel.querySelector('.spx-flt-count');
     rows = {};
@@ -195,7 +211,7 @@ export function createFilter(songs, { host, onChange }) {
             let a = parseFloat(r.min.value), b = parseFloat(r.max.value);
             if (a > b) { if (which === 'min') a = b; else b = a; }
             range[f.key] = [a, b];
-            refresh(); commit();
+            paintRange(f); applySoon();
         };
         // A press on the track (not on a handle) moves the nearer handle there and keeps dragging it.
         const rangeEl = row.querySelector('.spx-flt-range');
@@ -213,7 +229,34 @@ export function createFilter(songs, { host, onChange }) {
         r.min.addEventListener('input', () => fromInputs('min'));
         r.max.addEventListener('input', () => fromInputs('max'));
     });
+    // The count's words are the dev panel's: a lone x is the number of songs passing, a lone y the number of all songs (letters inside words stay
+    // letters). Spaces are kept as typed (white-space: pre-wrap). Each "/" gets the group's spacing. The x number reserves the width of the widest
+    // number it could show (every digit repeated, one per line), so a panel widened to hold the count (fit()) keeps its width while dragging.
+    const widest = '0123456789'.split('').map(d => d.repeat(String(songs.length).length)).join('&#10;');
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const countHtml = n => String(setting('textFilterSongCountText')).split(/(\/|(?<![A-Za-z])[xXyY](?![A-Za-z]))/).map(part => {
+        if (part === 'x' || part === 'X') return '<span class="spx-cnt-n" data-widest="' + widest + '">' + n + '</span>';
+        if (part === 'y' || part === 'Y') return '<span>' + songs.length + '</span>';
+        if (part === '/') return '<span class="spx-cnt-sep" style="margin:0 ' + setting('sliderFilterSongCountNumberGap') + 'px">/</span>';
+        return esc(part);
+    }).join('');
+    // While dragging, the moved slider's handle, fill and value are drawn at once; the rest (graying the graph, the count, the panel's size)
+    // takes ~100 ms for 6,000 songs, so it runs when the handle pauses for 80 ms, and at the latest 300 ms after the previous run.
+    function paintRange(f) {
+        const r = rows[f.key], [lo, hi] = ext[f.key], [a, b] = range[f.key], span = hi - lo || 1;
+        r.min.value = a; r.max.value = b;
+        r.val.textContent = fmt(f, a) + ' - ' + fmt(f, b); r.cur.textContent = r.val.textContent;
+        r.fill.style.left = ((a - lo) / span * 100) + '%';
+        r.fill.style.width = ((b - a) / span * 100) + '%';
+        r.row.classList.toggle('on', narrowed(f));
+    }
+    let applyTimer = 0, appliedAt = 0;
+    function applySoon() {
+        clearTimeout(applyTimer);
+        applyTimer = setTimeout(() => { appliedAt = performance.now(); refresh(); commit(); }, Math.max(0, Math.min(80, appliedAt + 300 - performance.now())));
+    }
     function refresh() {
+        snap = null;
         readGates();
         let firstShown = true;
         FEATURES.forEach(f => { const r = rows[f.key], shown = gateOn[f.key]; r.row.style.display = shown ? '' : 'none'; r.row.style.marginTop = shown && firstShown ? '0' : ''; if (shown) firstShown = false; });
@@ -224,14 +267,9 @@ export function createFilter(songs, { host, onChange }) {
         });
         FEATURES.forEach(f => {
             const r = rows[f.key], [lo, hi] = ext[f.key], [a, b] = range[f.key];
-            r.min.value = a; r.max.value = b;
-            r.val.textContent = fmt(f, a) + ' - ' + fmt(f, b);
-            r.cur.textContent = r.val.textContent; r.row.classList.toggle('show-cur', !!setting(f.showVal)); // Show Value: the selected range, centred under the slider
+            paintRange(f);
+            r.row.classList.toggle('show-cur', !!setting(f.showVal)); // Show Value: the selected range, centred under the slider
             r.lo.textContent = f.format ? f.format(lo) : lo.toFixed(f.dp); r.hi.textContent = f.format ? f.format(hi) : hi.toFixed(f.dp); // the dataset's own lowest / highest value at the two ends
-            const span = hi - lo || 1;
-            r.fill.style.left = ((a - lo) / span * 100) + '%';
-            r.fill.style.width = ((b - a) / span * 100) + '%';
-            r.row.classList.toggle('on', narrowed(f));
         });
         panel.classList.toggle('no-nums', !setting('checkboxFilterShowNumbers'));
         // Panel group: resizable / scrollable / draggable
@@ -250,7 +288,7 @@ export function createFilter(songs, { host, onChange }) {
         const cOn = !!setting('checkboxFilterSongCountEnabled');
         countEl.style.display = cOn ? '' : 'none';
         if (cOn) {
-            countEl.innerHTML = '<span>' + countPassing() + '</span><span class="spx-cnt-sep" style="margin:0 ' + setting('sliderFilterSongCountNumberGap') + 'px">/</span><span>' + songs.length + '</span> songs';
+            countEl.innerHTML = countHtml(countPassing());
             countEl.style.letterSpacing = setting('sliderFilterSongCountLetterSpacing') + 'px';
             countEl.style.fontSize = setting('sliderFilterSongCountFontSize') + 'px';
             countEl.style.fontWeight = setting('checkboxFilterSongCountBold') ? '700' : '400';
@@ -324,6 +362,7 @@ export function createFilter(songs, { host, onChange }) {
     window.addEventListener('resize', fit);
     panel.addEventListener('pointerup', () => setTimeout(fit, 0)); // after a resize drag
     function commit() {
+        snap = null;
         try { localStorage.setItem(STORE, JSON.stringify(range)); } catch (e) { /* storage blocked */ }
         onChange();
     }

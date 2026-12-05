@@ -2,6 +2,7 @@
 // every box that has text (case-insensitive, a plain substring), so filling in two or three boxes narrows the list further. It plays the same role as the Filter button's
 // ranges: filter.js ANDs `passes(i)` with its own (setExtra), so Next / Last / shuffle / the gray-out in the graph all follow it. What was typed is remembered (localStorage).
 import { cleanTitle } from './title.mjs';
+import { setting } from './settings.js';
 
 const STORE = 'spxSearch';
 const FIELDS = [['n', 'Song'], ['a', 'Artist'], ['al', 'Album']];
@@ -16,8 +17,9 @@ export function createSearch(songs, { onChange }) {
     // lower-cased once; the song name is checked as written AND as shown (remaster / live / year decoration stripped)
     const low = songs.map(s => ({ n: lc(s.n) + '\n' + lc(cleanTitle(s.n || '')), a: lc(s.a), al: lc(s.al) }));
     const needle = k => q[k].trim().toLowerCase();
-    const active = () => FIELDS.some(([k]) => needle(k) !== '');
-    function passes(i) {
+    const on = () => !!setting('checkboxSearchButtonEnabled'); // button off (for everyone, or gated for visitors): its remembered text filters nothing
+    const active = () => on() && FIELDS.some(([k]) => needle(k) !== '');
+    function passes(i) { // only asked while active() (filter.js), so the button's state is not read again for every song
         for (const [k] of FIELDS) { const t = needle(k); if (t && !low[i][k].includes(t)) return false; }
         return true;
     }
@@ -40,6 +42,7 @@ export function createSearch(songs, { onChange }) {
         panel.appendChild(row);
         inputs[k] = inp;
     });
+    ['input', 'change'].forEach(t => panel.addEventListener(t, e => e.stopPropagation())); // not dev-panel settings: skip the page-wide "a setting changed" handlers
     document.body.appendChild(panel);
     function commit() {
         try { localStorage.setItem(STORE, JSON.stringify(q)); } catch (e) { /* storage blocked */ }

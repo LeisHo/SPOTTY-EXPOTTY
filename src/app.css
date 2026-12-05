@@ -249,7 +249,9 @@
 .spx-flt-row.on .spx-flt-cur { color: var(--flt-accent); }
 .spx-filter-panel.no-nums .spx-flt-nums { display: none; }
 .spx-flt-nums .spx-flt-val { display: none; } /* the chosen value is the .spx-flt-cur line, shown by the group's Show Value checkbox */
-.spx-flt-count { text-align: center; opacity: .75; margin-top: 2px; font-size: var(--spx-flt-count-font, 12px); }
+.spx-cnt-n { display: inline-flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; } /* as wide as the longest number it can show, so the panel does not resize with it */
+.spx-cnt-n::after { content: attr(data-widest); white-space: pre; visibility: hidden; height: 0; overflow: hidden; }
+.spx-flt-count { white-space: pre-wrap; text-align: center; opacity: .75; margin-top: 2px; font-size: var(--spx-flt-count-font, 12px); }
 .spx-flt-ico svg { width: var(--spx-flt-ico, 20px); height: var(--spx-flt-ico, 20px); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .spx-flt-row.on .spx-flt-top { color: var(--flt-accent); opacity: 1; }
 .spx-flt-range { position: relative; height: 22px; } /* Text/Icons/Sliders: Sliders Y Offset (all sliders); filter.js fit() pads the panel so nothing spills */
@@ -345,3 +347,7 @@
 .spx-srch-label { display: block; margin-bottom: 3px; opacity: .8; }
 .spx-srch-input { width: 100%; box-sizing: border-box; padding: 5px 8px; border: 1px solid #ffffff33; border-radius: 6px; background: #0000004d; color: inherit; font: inherit; outline: none; }
 .spx-srch-input:focus { border-color: var(--srch-accent); }
+
+/* While the app is still loading the side buttons are not shown (main.js drops .spx-loading when the start button appears) */
+.spx-app.spx-loading :is(.spx-login, .spx-volume, .spx-shuffle, .spx-songdata, .spx-filter, .spx-device, .spx-addpl, .spx-search),
+.spx-app.spx-loading :is(.spx-login, .spx-volume, .spx-shuffle, .spx-songdata, .spx-filter, .spx-device, .spx-addpl, .spx-search) * { visibility: hidden !important; }
