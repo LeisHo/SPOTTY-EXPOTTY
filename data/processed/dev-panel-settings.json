@@ -4354,6 +4354,102 @@
                 {
                   "type": "group",
                   "section": {
+                    "key": "desktop:Spotify Login Button",
+                    "items": [
+                      {
+                        "type": "row",
+                        "key": "selectLoginIconStyle"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginIconSize"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginIconOffsetX"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginIconOffsetY"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginEdgeOffset"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginOffOpacity"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginOnOpacity"
+                      },
+                      {
+                        "type": "row",
+                        "key": "colorLoginIcon"
+                      },
+                      {
+                        "type": "row",
+                        "key": "colorLoginOn"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginPanelWidth"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginPanelFontSize"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginPanelOffsetX"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginPanelOffsetY"
+                      },
+                      {
+                        "type": "row",
+                        "key": "colorLoginPanelBg"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginPanelBgOpacity"
+                      },
+                      {
+                        "type": "row",
+                        "key": "sliderLoginPanelBlur"
+                      },
+                      {
+                        "type": "row",
+                        "key": "colorLoginPanelAccent"
+                      }
+                    ],
+                    "rowKeys": [
+                      "selectLoginIconStyle",
+                      "sliderLoginIconSize",
+                      "sliderLoginIconOffsetX",
+                      "sliderLoginIconOffsetY",
+                      "sliderLoginEdgeOffset",
+                      "sliderLoginOffOpacity",
+                      "sliderLoginOnOpacity",
+                      "colorLoginIcon",
+                      "colorLoginOn",
+                      "sliderLoginPanelWidth",
+                      "sliderLoginPanelFontSize",
+                      "sliderLoginPanelOffsetX",
+                      "sliderLoginPanelOffsetY",
+                      "colorLoginPanelBg",
+                      "sliderLoginPanelBgOpacity",
+                      "sliderLoginPanelBlur",
+                      "colorLoginPanelAccent"
+                    ],
+                    "subgroups": []
+                  }
+                },
+                {
+                  "type": "group",
+                  "section": {
                     "key": "desktop:Volume Button",
                     "items": [
                       {
@@ -8138,6 +8234,99 @@
                       "subgroups": []
                     }
                   ]
+                },
+                {
+                  "key": "desktop:Spotify Login Button",
+                  "items": [
+                    {
+                      "type": "row",
+                      "key": "selectLoginIconStyle"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginIconSize"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginIconOffsetX"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginIconOffsetY"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginEdgeOffset"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginOffOpacity"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginOnOpacity"
+                    },
+                    {
+                      "type": "row",
+                      "key": "colorLoginIcon"
+                    },
+                    {
+                      "type": "row",
+                      "key": "colorLoginOn"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelWidth"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelFontSize"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelOffsetX"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelOffsetY"
+                    },
+                    {
+                      "type": "row",
+                      "key": "colorLoginPanelBg"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelBgOpacity"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelBlur"
+                    },
+                    {
+                      "type": "row",
+                      "key": "colorLoginPanelAccent"
+                    }
+                  ],
+                  "rowKeys": [
+                    "selectLoginIconStyle",
+                    "sliderLoginIconSize",
+                    "sliderLoginIconOffsetX",
+                    "sliderLoginIconOffsetY",
+                    "sliderLoginEdgeOffset",
+                    "sliderLoginOffOpacity",
+                    "sliderLoginOnOpacity",
+                    "colorLoginIcon",
+                    "colorLoginOn",
+                    "sliderLoginPanelWidth",
+                    "sliderLoginPanelFontSize",
+                    "sliderLoginPanelOffsetX",
+                    "sliderLoginPanelOffsetY",
+                    "colorLoginPanelBg",
+                    "sliderLoginPanelBgOpacity",
+                    "sliderLoginPanelBlur",
+                    "colorLoginPanelAccent"
+                  ],
+                  "subgroups": []
                 },
                 {
                   "key": "desktop:Volume Button",
@@ -13167,102 +13356,6 @@
                 }
               ]
             }
-          },
-          {
-            "type": "group",
-            "section": {
-              "key": "desktop:Spotify Login Button",
-              "items": [
-                {
-                  "type": "row",
-                  "key": "selectLoginIconStyle"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginIconSize"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginIconOffsetX"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginIconOffsetY"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginEdgeOffset"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginOffOpacity"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginOnOpacity"
-                },
-                {
-                  "type": "row",
-                  "key": "colorLoginIcon"
-                },
-                {
-                  "type": "row",
-                  "key": "colorLoginOn"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginPanelWidth"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginPanelFontSize"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginPanelOffsetX"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginPanelOffsetY"
-                },
-                {
-                  "type": "row",
-                  "key": "colorLoginPanelBg"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginPanelBgOpacity"
-                },
-                {
-                  "type": "row",
-                  "key": "sliderLoginPanelBlur"
-                },
-                {
-                  "type": "row",
-                  "key": "colorLoginPanelAccent"
-                }
-              ],
-              "rowKeys": [
-                "selectLoginIconStyle",
-                "sliderLoginIconSize",
-                "sliderLoginIconOffsetX",
-                "sliderLoginIconOffsetY",
-                "sliderLoginEdgeOffset",
-                "sliderLoginOffOpacity",
-                "sliderLoginOnOpacity",
-                "colorLoginIcon",
-                "colorLoginOn",
-                "sliderLoginPanelWidth",
-                "sliderLoginPanelFontSize",
-                "sliderLoginPanelOffsetX",
-                "sliderLoginPanelOffsetY",
-                "colorLoginPanelBg",
-                "sliderLoginPanelBgOpacity",
-                "sliderLoginPanelBlur",
-                "colorLoginPanelAccent"
-              ],
-              "subgroups": []
-            }
           }
         ],
         "rowKeys": [],
@@ -15478,6 +15571,102 @@
                       "subgroups": []
                     }
                   ]
+                }
+              },
+              {
+                "type": "group",
+                "section": {
+                  "key": "desktop:Spotify Login Button",
+                  "items": [
+                    {
+                      "type": "row",
+                      "key": "selectLoginIconStyle"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginIconSize"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginIconOffsetX"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginIconOffsetY"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginEdgeOffset"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginOffOpacity"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginOnOpacity"
+                    },
+                    {
+                      "type": "row",
+                      "key": "colorLoginIcon"
+                    },
+                    {
+                      "type": "row",
+                      "key": "colorLoginOn"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelWidth"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelFontSize"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelOffsetX"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelOffsetY"
+                    },
+                    {
+                      "type": "row",
+                      "key": "colorLoginPanelBg"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelBgOpacity"
+                    },
+                    {
+                      "type": "row",
+                      "key": "sliderLoginPanelBlur"
+                    },
+                    {
+                      "type": "row",
+                      "key": "colorLoginPanelAccent"
+                    }
+                  ],
+                  "rowKeys": [
+                    "selectLoginIconStyle",
+                    "sliderLoginIconSize",
+                    "sliderLoginIconOffsetX",
+                    "sliderLoginIconOffsetY",
+                    "sliderLoginEdgeOffset",
+                    "sliderLoginOffOpacity",
+                    "sliderLoginOnOpacity",
+                    "colorLoginIcon",
+                    "colorLoginOn",
+                    "sliderLoginPanelWidth",
+                    "sliderLoginPanelFontSize",
+                    "sliderLoginPanelOffsetX",
+                    "sliderLoginPanelOffsetY",
+                    "colorLoginPanelBg",
+                    "sliderLoginPanelBgOpacity",
+                    "sliderLoginPanelBlur",
+                    "colorLoginPanelAccent"
+                  ],
+                  "subgroups": []
                 }
               },
               {
@@ -19267,6 +19456,99 @@
                     "subgroups": []
                   }
                 ]
+              },
+              {
+                "key": "desktop:Spotify Login Button",
+                "items": [
+                  {
+                    "type": "row",
+                    "key": "selectLoginIconStyle"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginIconSize"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginIconOffsetX"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginIconOffsetY"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginEdgeOffset"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginOffOpacity"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginOnOpacity"
+                  },
+                  {
+                    "type": "row",
+                    "key": "colorLoginIcon"
+                  },
+                  {
+                    "type": "row",
+                    "key": "colorLoginOn"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginPanelWidth"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginPanelFontSize"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginPanelOffsetX"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginPanelOffsetY"
+                  },
+                  {
+                    "type": "row",
+                    "key": "colorLoginPanelBg"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginPanelBgOpacity"
+                  },
+                  {
+                    "type": "row",
+                    "key": "sliderLoginPanelBlur"
+                  },
+                  {
+                    "type": "row",
+                    "key": "colorLoginPanelAccent"
+                  }
+                ],
+                "rowKeys": [
+                  "selectLoginIconStyle",
+                  "sliderLoginIconSize",
+                  "sliderLoginIconOffsetX",
+                  "sliderLoginIconOffsetY",
+                  "sliderLoginEdgeOffset",
+                  "sliderLoginOffOpacity",
+                  "sliderLoginOnOpacity",
+                  "colorLoginIcon",
+                  "colorLoginOn",
+                  "sliderLoginPanelWidth",
+                  "sliderLoginPanelFontSize",
+                  "sliderLoginPanelOffsetX",
+                  "sliderLoginPanelOffsetY",
+                  "colorLoginPanelBg",
+                  "sliderLoginPanelBgOpacity",
+                  "sliderLoginPanelBlur",
+                  "colorLoginPanelAccent"
+                ],
+                "subgroups": []
               },
               {
                 "key": "desktop:Volume Button",
@@ -24283,99 +24565,6 @@
                 ]
               }
             ]
-          },
-          {
-            "key": "desktop:Spotify Login Button",
-            "items": [
-              {
-                "type": "row",
-                "key": "selectLoginIconStyle"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginIconSize"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginIconOffsetX"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginIconOffsetY"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginEdgeOffset"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginOffOpacity"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginOnOpacity"
-              },
-              {
-                "type": "row",
-                "key": "colorLoginIcon"
-              },
-              {
-                "type": "row",
-                "key": "colorLoginOn"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginPanelWidth"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginPanelFontSize"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginPanelOffsetX"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginPanelOffsetY"
-              },
-              {
-                "type": "row",
-                "key": "colorLoginPanelBg"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginPanelBgOpacity"
-              },
-              {
-                "type": "row",
-                "key": "sliderLoginPanelBlur"
-              },
-              {
-                "type": "row",
-                "key": "colorLoginPanelAccent"
-              }
-            ],
-            "rowKeys": [
-              "selectLoginIconStyle",
-              "sliderLoginIconSize",
-              "sliderLoginIconOffsetX",
-              "sliderLoginIconOffsetY",
-              "sliderLoginEdgeOffset",
-              "sliderLoginOffOpacity",
-              "sliderLoginOnOpacity",
-              "colorLoginIcon",
-              "colorLoginOn",
-              "sliderLoginPanelWidth",
-              "sliderLoginPanelFontSize",
-              "sliderLoginPanelOffsetX",
-              "sliderLoginPanelOffsetY",
-              "colorLoginPanelBg",
-              "sliderLoginPanelBgOpacity",
-              "sliderLoginPanelBlur",
-              "colorLoginPanelAccent"
-            ],
-            "subgroups": []
           }
         ]
       },
@@ -28811,6 +29000,15 @@
                 {
                   "type": "group",
                   "section": {
+                    "key": "mobile:Spotify Login Button",
+                    "items": [],
+                    "rowKeys": [],
+                    "subgroups": []
+                  }
+                },
+                {
+                  "type": "group",
+                  "section": {
                     "key": "mobile:Volume Button",
                     "items": [
                       {
@@ -30390,6 +30588,12 @@
                       "subgroups": []
                     }
                   ]
+                },
+                {
+                  "key": "mobile:Spotify Login Button",
+                  "items": [],
+                  "rowKeys": [],
+                  "subgroups": []
                 },
                 {
                   "key": "mobile:Volume Button",
@@ -32599,15 +32803,6 @@
                 }
               ]
             }
-          },
-          {
-            "type": "group",
-            "section": {
-              "key": "mobile:Spotify Login Button",
-              "items": [],
-              "rowKeys": [],
-              "subgroups": []
-            }
           }
         ],
         "rowKeys": [],
@@ -33954,6 +34149,15 @@
                       "subgroups": []
                     }
                   ]
+                }
+              },
+              {
+                "type": "group",
+                "section": {
+                  "key": "mobile:Spotify Login Button",
+                  "items": [],
+                  "rowKeys": [],
+                  "subgroups": []
                 }
               },
               {
@@ -35538,6 +35742,12 @@
                     "subgroups": []
                   }
                 ]
+              },
+              {
+                "key": "mobile:Spotify Login Button",
+                "items": [],
+                "rowKeys": [],
+                "subgroups": []
               },
               {
                 "key": "mobile:Volume Button",
@@ -37734,12 +37944,6 @@
                 ]
               }
             ]
-          },
-          {
-            "key": "mobile:Spotify Login Button",
-            "items": [],
-            "rowKeys": [],
-            "subgroups": []
           }
         ]
       },
@@ -40351,6 +40555,15 @@
                 {
                   "type": "group",
                   "section": {
+                    "key": "landscape:Spotify Login Button",
+                    "items": [],
+                    "rowKeys": [],
+                    "subgroups": []
+                  }
+                },
+                {
+                  "type": "group",
+                  "section": {
                     "key": "landscape:Volume Button",
                     "items": [
                       {
@@ -41930,6 +42143,12 @@
                       "subgroups": []
                     }
                   ]
+                },
+                {
+                  "key": "landscape:Spotify Login Button",
+                  "items": [],
+                  "rowKeys": [],
+                  "subgroups": []
                 },
                 {
                   "key": "landscape:Volume Button",
@@ -44139,15 +44358,6 @@
                 }
               ]
             }
-          },
-          {
-            "type": "group",
-            "section": {
-              "key": "landscape:Spotify Login Button",
-              "items": [],
-              "rowKeys": [],
-              "subgroups": []
-            }
           }
         ],
         "rowKeys": [],
@@ -45494,6 +45704,15 @@
                       "subgroups": []
                     }
                   ]
+                }
+              },
+              {
+                "type": "group",
+                "section": {
+                  "key": "landscape:Spotify Login Button",
+                  "items": [],
+                  "rowKeys": [],
+                  "subgroups": []
                 }
               },
               {
@@ -47078,6 +47297,12 @@
                     "subgroups": []
                   }
                 ]
+              },
+              {
+                "key": "landscape:Spotify Login Button",
+                "items": [],
+                "rowKeys": [],
+                "subgroups": []
               },
               {
                 "key": "landscape:Volume Button",
@@ -49274,12 +49499,6 @@
                 ]
               }
             ]
-          },
-          {
-            "key": "landscape:Spotify Login Button",
-            "items": [],
-            "rowKeys": [],
-            "subgroups": []
           }
         ]
       },
