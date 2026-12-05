@@ -1582,3 +1582,13 @@ Per workspace-wide CLAUDE.md S13a (corrected same day, direct request: "match th
 - For visitors, a button hidden by a gate or by the Deployed list leaves no gap (columns stack), whatever Stack Shown Buttons says.
 - Filter panel: Click To Exit now decides whether an outside click closes the panel (off = stays open). "Panel: Close When Clicking Elsewhere" removed.
 - Tested on a local server in a browser, dev and simulated-visitor pages. The login popup and account name were tested with window.open and Spotify replaced by stand-ins; no real Spotify login, and not tested on a phone.
+
+2026-12-05 -- Hidden login button, filter slider lag and resizing, count text box, loading screen
+- Login button clickable but invisible: a render-order item missing from a saved list was drawn behind the background. It now goes before the next item of the default order that the list has.
+- Songs all filtered out with nothing narrowed in Filter: reproduced with leftover Search text while the Search button was off. Search now filters only while its button is on.
+- Filter sliders lag: every move also ran the page-wide "a setting changed" handlers and read settings once per song (measured 302.7 ms per move, 42,705 element lookups). Now the moved handle is drawn at once (0.2 ms median) and the graph / count update runs when it pauses for 80 ms, at the latest 300 ms after the last run; that update still blocks up to about 0.2 s.
+- Filter panel resizing while dragging: it widens to contain the offset song count, whose width changed with its digits. The count now reserves a fixed width.
+- Dev panel > Panel Song Count > Count Text: x = songs passing, y = all songs, spaces kept as typed. Default "x/y songs"; the "/" spacing setting still applies.
+- Side buttons are not shown while the app is loading.
+- Saved dev settings: Spotify Login Button group moved inside BUTTONS.
+- Tested in a local browser (saved settings applied by script, plus a temporary visitor copy for the login button). Not tested: a real phone, the deployed site.
