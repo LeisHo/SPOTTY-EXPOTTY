@@ -148,6 +148,14 @@ export const DEFAULTS = {
     // Search button (right side, under Filter) + Stack Shown Buttons
     checkboxStackShownButtons: false, checkboxSearchButtonEnabled: true, sliderSearchIconSize: 20, sliderSearchIconOffsetX: 0, sliderSearchIconOffsetY: 0, sliderSearchEdgeOffset: 14, sliderSearchOffOpacity: 45, sliderSearchOnOpacity: 100, colorSearchIcon: '#f2f2f2', colorSearchOn: '#1db954',
     sliderSearchPanelWidth: 240, sliderSearchPanelFontSize: 13, sliderSearchPanelOffsetX: 0, sliderSearchPanelOffsetY: 6, colorSearchPanelBg: '#14161a', sliderSearchPanelBgOpacity: 92, colorSearchPanelAccent: '#1db954',
+    // Live-site gates (see LIVE_GATES)
+    checkboxLivePlay: true, checkboxLiveNav: true, checkboxLiveVolume: true, checkboxLiveDevice: true, checkboxLiveShuffle: true, checkboxLiveSongData: true,
+    checkboxLiveFilter: true, checkboxLiveSearch: true, checkboxLiveSongBar: true, checkboxLiveAddPlaylist: true, checkboxLiveLogin: true,
+    // Spotify Login Button (src/app/loginButton.js)
+    checkboxLoginButtonEnabled: true, selectLoginIconStyle: '0', sliderLoginIconSize: 25, sliderLoginIconOffsetX: 0, sliderLoginIconOffsetY: 0, sliderLoginEdgeOffset: 0,
+    sliderLoginOffOpacity: 45, sliderLoginOnOpacity: 100, colorLoginIcon: '#f2f2f2', colorLoginOn: '#1db954', checkboxOverrideLogin: true,
+    sliderLoginPanelWidth: 220, sliderLoginPanelFontSize: 13, sliderLoginPanelOffsetX: 6, sliderLoginPanelOffsetY: 0, colorLoginPanelBg: '#14161a',
+    sliderLoginPanelBgOpacity: 92, sliderLoginPanelBlur: 6, colorLoginPanelAccent: '#1db954',
     // Play On Device (UI Layout > Play On Device)
     checkboxDeviceButtonEnabled: true, sliderDeviceIconSize: 20, sliderDeviceIconOffsetX: 0, sliderDeviceIconOffsetY: 0, sliderDeviceOffOpacity: 45, sliderDeviceOnOpacity: 100, sliderDeviceEdgeOffset: 14, colorDeviceIcon: '#f2f2f2', colorDeviceOn: '#1db954',
     sliderDevicePollSeconds: 1.5, sliderDeviceListRefresh: 4, checkboxDeviceMatchVolume: true, checkboxDeviceKeepPlaying: true, checkboxDeviceRemember: false, checkboxDeviceShowThisBrowser: true, checkboxDeviceShowVolume: true, checkboxDevicePanelCloseOnOutside: true, checkboxDeviceCloseOnPick: false,
@@ -201,7 +209,7 @@ export const DEFAULTS = {
     curveEditorSongTickScale: { points: [{ x: 0, y: 0.35 }, { x: 1, y: 1 }], method: 'monotone' }, sliderFilterPanelIconOffsetY: 0, checkboxFilterPanelKeepVisible: false, sliderFilterPanelRowGap: 12, sliderFilterPanelRowsOffsetY: 0, sliderFilterPanelBlur: 6, sliderFilterOffOpacity: 45, sliderFilterOnOpacity: 100, colorFilterIcon: '#f2f2f2', colorFilterOn: '#1db954',
     sliderFilterClickTolerance: 0, sliderFilterHoverTolerance: 0,
     colorFilterGray: '#8a8f98', sliderFilterGrayOpacity: 35,
-    selectFilterMissing: 'hide', checkboxFilterNameLengths: false, checkboxFilterShowValueOriginal: false, checkboxFilterShowValueNameLengths: false, checkboxFilterShowValueSongDate: false, checkboxFilterShowValueSongLength: false, sliderFilterValueOffsetY: 0, checkboxFilterIndividualArtists: false, checkboxFilterSongDate: false, checkboxFilterSongLength: false, checkboxFilterShowNumbers: true, checkboxFilterSkipOnStep: true, checkboxFilterCloseOnOutside: true, checkboxFilterClickToExit: false,
+    selectFilterMissing: 'hide', checkboxFilterNameLengths: false, checkboxFilterShowValueOriginal: false, checkboxFilterShowValueNameLengths: false, checkboxFilterShowValueSongDate: false, checkboxFilterShowValueSongLength: false, sliderFilterValueOffsetY: 0, checkboxFilterIndividualArtists: false, checkboxFilterSongDate: false, checkboxFilterSongLength: false, checkboxFilterShowNumbers: true, checkboxFilterSkipOnStep: true, checkboxFilterClickToExit: true, checkboxFilterClickToExit: false,
     selectFilterIconStyle: '0', selectSearchIconStyle: '0', selectSongDataIconStyle: '0', sliderVolIconOffsetY: 0, sliderShuffleIconOffsetY: 0, sliderFilterIconOffsetY: 0, sliderSongDataBtnOffsetY: 0, sliderStartPlayOffsetY: 0, sliderLastButtonOffsetY: 0, sliderNextButtonOffsetY: 0, sliderPlayGlyphOffsetY: 0, selectTempoIconStyle: '0', selectValenceIconStyle: '0', selectDanceIconStyle: '0', selectEnergyIconStyle: '0',
     sliderFilterCoverGrayscale: 100, sliderFilterCoverBrightness: 100, sliderFilterCoverContrast: 100, sliderFilterTextBrightness: 100, sliderFilterCoverTransitionMs: 250, sliderFilterGraphGrayscale: 100,
     checkboxFilterReturnEnabled: true, sliderFilterReturnDelay: 3, sliderFilterReturnDuration: 600, selectFilterReturnEasing: 'ease-in-out', selectFilterReturnRestore: 'end',
@@ -409,7 +417,18 @@ function savedValue(id) {
     return v === undefined ? undefined : coerceSaved(id, v);
 }
 
+// Live-site gates (dev panel: the round orange checkbox in a button group's title, right of its Enabled box). Unticked = that button and what it
+// does are off for a normal visitor, and unchanged in dev mode. The Enabled box stays the global switch.
+export const LIVE_GATES = {
+    checkboxPlayButtonEnabled: 'checkboxLivePlay', checkboxNavButtonEnabled: 'checkboxLiveNav', checkboxVolumeButtonEnabled: 'checkboxLiveVolume',
+    checkboxDeviceButtonEnabled: 'checkboxLiveDevice', checkboxShuffleButtonEnabled: 'checkboxLiveShuffle', checkboxSongDataEnabled: 'checkboxLiveSongData',
+    checkboxFilterButtonEnabled: 'checkboxLiveFilter', checkboxSearchButtonEnabled: 'checkboxLiveSearch', checkboxSongBarEnabled: 'checkboxLiveSongBar',
+    checkboxAddPlaylistButtonEnabled: 'checkboxLiveAddPlaylist', checkboxLoginButtonEnabled: 'checkboxLiveLogin',
+};
+export const liveOff = id => !!LIVE_GATES[id] && !document.documentElement.classList.contains('dev-mode') && setting(LIVE_GATES[id]) === false;
+
 export function setting(id) {
+    if (liveOff(id)) return false;
     const m = id.match(/^(slider|color|select|checkbox|rangeBar|curveEditor)(.+)$/);
     const dev = activeDevice();
     // A Mobile / Landscape value counts only when BOTH checkboxes are ticked (the dev panel says so through spxMobileValueApplies); otherwise Desktop's applies.

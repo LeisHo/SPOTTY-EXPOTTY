@@ -8591,6 +8591,7 @@
             { tab, group: GO, id: 'checkboxOverrideNext', type: 'checkbox', label: 'Next Button', value: false },
             { tab, group: GO, id: 'checkboxOverrideLast', type: 'checkbox', label: 'Last Button', value: false },
             { tab, group: GO, id: 'checkboxOverrideShuffle', type: 'checkbox', label: 'Shuffle Button', value: false },
+            { tab, group: GO, id: 'checkboxOverrideLogin', type: 'checkbox', label: 'Spotify Login Button', value: true },
             { tab, group: GO, id: 'checkboxOverrideVolume', type: 'checkbox', label: 'Volume Button', value: false },
             { tab, group: GO, id: 'checkboxOverrideFilter', type: 'checkbox', label: 'Filter Button', value: true },
             { tab, group: GO, id: 'checkboxOverrideSearch', type: 'checkbox', label: 'Search Button', value: true },
@@ -8796,6 +8797,32 @@
         renderControlArray(AP_CONTROLS, 'renderSpottyDevControls');
         registerDevControlArray('SPOTTY_ADD_PLAYLIST_CONTROLS', AP_CONTROLS);
         makeDevGroupToggleable(tab, AP, 'checkboxAddPlaylistButtonEnabled');
+        // Spotify Login Button (top left, above Volume): off = logged out (a press logs in), on = logged in (a press shows the name and Log Out). src/app/loginButton.js.
+        const LG = 'Spotify Login Button';
+        uiLayoutContent.appendChild(createDevGroupElement(LG, tab));
+        const LG_CONTROLS = [
+            { tab, group: LG, id: 'checkboxLoginButtonEnabled', type: 'checkbox', label: 'Enabled', value: true },
+            { tab, group: LG, id: 'selectLoginIconStyle', type: 'select', label: 'Icon Style:', value: '0', options: extraIconOptions('login') },
+            { tab, group: LG, id: 'sliderLoginIconSize', type: 'slider', label: 'Icon Size (Px):', min: 10, max: 120, step: 1, value: 25 },
+            { tab, group: LG, id: 'sliderLoginIconOffsetX', type: 'slider', label: 'Icon X Offset (Px):', min: -300, max: 300, step: 1, value: 0 },
+            { tab, group: LG, id: 'sliderLoginIconOffsetY', type: 'slider', label: 'Icon Y Offset (Px):', min: -300, max: 300, step: 1, value: 0 },
+            { tab, group: LG, id: 'sliderLoginEdgeOffset', type: 'slider', label: 'Offset From Left Edge (Px):', min: 0, max: 300, step: 1, value: 0 },
+            { tab, group: LG, id: 'sliderLoginOffOpacity', type: 'slider', label: 'Off Icon Opacity (%) (Logged Out):', min: 0, max: 100, step: 1, value: 45 },
+            { tab, group: LG, id: 'sliderLoginOnOpacity', type: 'slider', label: 'On Icon Opacity (%) (Logged In):', min: 0, max: 100, step: 1, value: 100 },
+            { tab, group: LG, id: 'colorLoginIcon', type: 'color', label: 'Icon Color (Off):', value: '#f2f2f2' },
+            { tab, group: LG, id: 'colorLoginOn', type: 'color', label: 'Icon Color (On):', value: '#1db954' },
+            { tab, group: LG, id: 'sliderLoginPanelWidth', type: 'slider', label: 'Panel: Width (Px):', min: 120, max: 600, step: 1, value: 220 },
+            { tab, group: LG, id: 'sliderLoginPanelFontSize', type: 'slider', label: 'Panel: Font Size (Px):', min: 8, max: 32, step: 1, value: 13 },
+            { tab, group: LG, id: 'sliderLoginPanelOffsetX', type: 'slider', label: 'Panel: X Offset (Px):', min: -400, max: 400, step: 1, value: 6 },
+            { tab, group: LG, id: 'sliderLoginPanelOffsetY', type: 'slider', label: 'Panel: Y Offset (Px, Down):', min: -100, max: 400, step: 1, value: 0 },
+            { tab, group: LG, id: 'colorLoginPanelBg', type: 'color', label: 'Panel: Background Color:', value: '#14161a' },
+            { tab, group: LG, id: 'sliderLoginPanelBgOpacity', type: 'slider', label: 'Panel: Background Opacity (%):', min: 0, max: 100, step: 1, value: 92 },
+            { tab, group: LG, id: 'sliderLoginPanelBlur', type: 'slider', label: 'Panel: Background Blur (Px, Of The UI Behind It):', min: 0, max: 60, step: 1, value: 6 },
+            { tab, group: LG, id: 'colorLoginPanelAccent', type: 'color', label: 'Panel: Button Color:', value: '#1db954' },
+        ];
+        renderControlArray(LG_CONTROLS, 'renderSpottyDevControls');
+        registerDevControlArray('SPOTTY_LOGIN_CONTROLS', LG_CONTROLS);
+        makeDevGroupToggleable(tab, LG, 'checkboxLoginButtonEnabled');
         // Search Button (right side, under Filter): a text search (Song / Artist / Album) that narrows the song list, with Stack Shown Buttons (the buttons close up the gap
         // when one is switched off). src/app/search.js; the stacking is layoutStack() in main.js.
         const SRB = 'Search Button';
@@ -8889,8 +8916,7 @@
             { tab, group: FLB, id: 'checkboxFilterMinMaxBold', type: 'checkbox', label: 'Min / Max Numbers: Bold', value: false },
             { tab, group: FLB, id: 'sliderFilterMinMaxLetterSpacing', type: 'slider', label: 'Min / Max Numbers: Letter Spacing (Px, All Sliders)', min: -5, max: 20, step: 0.1, value: 0 },
             { tab, group: FLB, id: 'sliderFilterMinMaxOffsetY', type: 'slider', label: 'Min / Max Numbers: Y Offset (Px, All Sliders, Positive = Up)', min: -40, max: 40, step: 1, value: 0 },
-            { tab, group: FLB, id: 'checkboxFilterCloseOnOutside', type: 'checkbox', label: 'Panel: Close When Clicking Elsewhere', value: true },
-            { tab, group: FLB, id: 'checkboxFilterClickToExit', type: 'checkbox', label: 'Click To Exit (The Closing Click Does Nothing Else; The Next Click Acts Normally)', value: false },
+            { tab, group: FLB, id: 'checkboxFilterClickToExit', type: 'checkbox', label: 'Click To Exit (A Click Outside The Panel Closes It And Does Nothing Else; Off = Outside Clicks Leave It Open)', value: true },
             { tab, group: FLB, id: 'sliderFilterPanelWidth', type: 'slider', label: 'Panel Default Width (Px):', min: 160, max: 600, step: 1, value: 260 },
             { tab, group: FLB, id: 'sliderFilterPanelFontSize', type: 'slider', label: 'Panel Font Size (Px):', min: 8, max: 32, step: 1, value: 12 },
             { tab, group: FLB, id: 'sliderFilterPanelRowGap', type: 'slider', label: 'Panel Vertical Spacing Between Sliders (Px):', min: -100, max: 80, step: 1, value: 12 },
@@ -9628,12 +9654,36 @@
                 if (tr && trRow && trRow.closest('.dev-row')) trRow.closest('.dev-row').style.display = tr.checked ? '' : 'none';
             });
         }
+        // ---- Live-site gates: a round orange checkbox right of each button group's Enabled box. Unticked = off for visitors only (settings.js LIVE_GATES). ----
+        [['checkboxPlayButtonEnabled', 'checkboxLivePlay'], ['checkboxNavButtonEnabled', 'checkboxLiveNav'], ['checkboxVolumeButtonEnabled', 'checkboxLiveVolume'],
+            ['checkboxDeviceButtonEnabled', 'checkboxLiveDevice'], ['checkboxShuffleButtonEnabled', 'checkboxLiveShuffle'], ['checkboxSongDataEnabled', 'checkboxLiveSongData'],
+            ['checkboxFilterButtonEnabled', 'checkboxLiveFilter'], ['checkboxSearchButtonEnabled', 'checkboxLiveSearch'], ['checkboxSongBarEnabled', 'checkboxLiveSongBar'],
+            ['checkboxAddPlaylistButtonEnabled', 'checkboxLiveAddPlaylist'], ['checkboxLoginButtonEnabled', 'checkboxLiveLogin'],
+        ].forEach(([enableId, liveId]) => {
+            const enable = document.getElementById(enableId);
+            if (enable && !enable.closest('.dev-section-title')) { // FILTER kept its Enabled as a row: put it in the title like the others
+                const t = enable.closest('.dev-section')?.querySelector(':scope > .dev-section-title');
+                if (t) makeDevGroupToggleable(tab, t.dataset.sid, enableId);
+            }
+            const title = enable && enable.closest('.dev-section-title');
+            if (!title) { console.warn('live gate: no group title toggle for', enableId); return; }
+            const ctrl = { tab, group: title.dataset.sid, id: liveId, type: 'checkbox', label: 'Live Site', value: true, skipDeviceCheckbox: true };
+            renderControlArray([ctrl], 'renderSpottyDevControls');
+            registerDevControlArray('SPOTTY_LIVE_' + liveId, [ctrl]);
+            const cb = document.getElementById(liveId), row = cb.closest('.dev-row');
+            cb.classList.add('dev-group-live-checkbox');
+            cb.title = 'Live site: untick to turn this button off for visitors only (it stays on in dev mode)';
+            cb.addEventListener('click', e => e.stopPropagation()); // don't also collapse / expand the group
+            enable.after(cb);
+            if (row) row.remove();
+        });
+
         // ---- UI Layout > Visibility / Render Order (first subgroup) ---------------------------------------------------
         // ONE item selector for everything on screen. The checkbox on an item (or a group) is its VISIBILITY; dragging the handle reorders: the item at the TOP
         // of the list renders in front of everything below it. Items that already have an "Enabled" checkbox elsewhere in this panel are LINKED to it both ways
         // (the third entry); the rest are shown / hidden by renderOrder.js. src/app/renderOrder.js carries the same keys, in the same default order.
         const RO_ITEMS = [
-            ['volume', 'Volume Button'], ['shuffle', 'Shuffle Button', 'checkboxShuffleButtonEnabled'], ['songdatabtn', 'Song Data Button', 'checkboxSongDataEnabled'],
+            ['login', 'Spotify Login Button', 'checkboxLoginButtonEnabled'], ['volume', 'Volume Button'], ['shuffle', 'Shuffle Button', 'checkboxShuffleButtonEnabled'], ['songdatabtn', 'Song Data Button', 'checkboxSongDataEnabled'],
             ['filter', 'Filter Button', 'checkboxFilterButtonEnabled'], ['search', 'Search Button', 'checkboxSearchButtonEnabled'], ['device', 'Play On Device Button', 'checkboxDeviceButtonEnabled'], ['addplaylist', 'Add To Playlist Button', 'checkboxAddPlaylistButtonEnabled'], ['nav', 'Next And Last Song Buttons'], ['songbar', 'Song Timeline (Under The Cover)', 'checkboxSongBarEnabled'],
             ['scrub', 'Scrub Line'], ['songdata', 'Song Data Text And Icons'], ['date', 'Song Add Date', 'checkboxSongAddDateEnabled'], ['scale', 'Timeline Scale (Numbers And Ticks)'],
             ['graph', 'Graph'], ['meta', 'Album And Date Line', 'checkboxTxtAlbumDateEnabled'], ['artist', 'Artist', 'checkboxTxtArtistEnabled'], ['title', 'Song Title', 'checkboxTxtSongTitleEnabled'],

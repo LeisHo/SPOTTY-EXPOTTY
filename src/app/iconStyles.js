@@ -91,6 +91,11 @@ export const EXTRA_ICON_SETS = {
     export: [ // Export Logs corner button (Debug)
         { name: 'Download Arrow', p: [['M18.3 5h5.9v16.5h-5.9z', 0], ['M9 20.5h24.5L21.26 34z', 0], [rect(6, 36, 30.5, 4), 0]] },
     ],
+    login: [ // Spotify Login button
+        { name: 'Person', p: [[circ(C, 13, 8), 0], ['M6 39v-3a15.26 12 0 0 1 30.52 0v3z', 0]] },
+        { name: 'Person In Circle', p: [[circ(C, C, 18) + circ(C, C, 15), 1], [circ(C, 17, 5.5), 0], ['M11.5 32a10 8 0 0 1 19.5 0 15 15 0 0 1-19.5 0z', 0]] },
+        { name: 'Enter Door', p: [['M22 5h16v32.5H22v-3.5h12.5V8.5H22z', 0], ['M4 19.3h15.5l-6-6 2.8-2.8 10.8 10.8-10.8 10.8-2.8-2.8 6-6H4z', 0]] },
+    ],
     device: [ // Play On Device button
         { name: 'Screen And Phone', p: [[rect(3, 6, 26.5, 19.5) + rect(6, 9, 20.5, 13.5), 1], [rect(12, 28, 8.5, 3) + rect(9, 31, 14.5, 3), 0], [rect(31, 13, 8.5, 21) + rect(33.5, 16, 3.5, 13), 1]] },
         { name: 'Speaker', p: [[rect(9, 4, 24.5, 34.5) + rect(12, 7, 18.5, 28.5), 1], [circ(C, 15, 3.5), 0], [circ(C, 27, 6.5), 0]] },
@@ -110,5 +115,6 @@ Object.entries(EXTRA_ICON_SETS).forEach(([key, list]) => { if (!BUTTON_ICONS[key
 export const extraIconHtml = (key, i) => shapes(pick(key, iconIndex(i)));
 export function applySearchIcon(svg, i) { setIcon(svg, 'srch' + i, shapes(pick('search', iconIndex(i)))); }
 export function applyExportIcon(svg, i) { setIcon(svg, 'expt' + i, shapes(pick('export', iconIndex(i)))); }
+export function applyLoginIcon(svg, i) { setIcon(svg, 'logn' + i, shapes(pick('login', iconIndex(i)))); }
 export function applyDeviceIcon(svg, i) { setIcon(svg, 'devc' + i, shapes(pick('device', iconIndex(i)))); }
 export function applyAddPlaylistIcon(svg, i) { setIcon(svg, 'addp' + i, shapes(pick('addpl', iconIndex(i)))); }

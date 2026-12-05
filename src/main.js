@@ -10,11 +10,12 @@ import {
     resetLayoutConfig, getElement, resolveAndApply,
 } from '../lib/ui-engine/registry.mjs';
 import { FIELDS } from '../lib/ui-engine/schema.mjs';
-import { setting, loadSavedSettings, rgbaOf, activeDevice } from './app/settings.js';
+import { setting, loadSavedSettings, rgbaOf, activeDevice, liveOff } from './app/settings.js';
 import { createTimeline } from './app/timeline.js';
 import { preload, playClip, stopClip, unlock, isUnlocked, poolInfo, setMasterVolume, clipState, clipPosition, clipIsPlaying, previewClipsOn, seekClip, clipLength, onClipState, setOnClipEnded, pauseClip, resumeClip } from './app/clipPlayer.js';
 import { initVolume } from './app/volume.js';
-import { iconIndex, applyVolumeIcon, applyShuffleIcon, applyNavIcon, applyPlayIcon, applyCoverGlyph, applyFilterIcon, applySearchIcon, applySongDataIcon, applyDeviceIcon, applyAddPlaylistIcon } from './app/iconStyles.js';
+import { iconIndex, applyVolumeIcon, applyShuffleIcon, applyNavIcon, applyPlayIcon, applyCoverGlyph, applyFilterIcon, applySearchIcon, applySongDataIcon, applyDeviceIcon, applyAddPlaylistIcon, applyLoginIcon } from './app/iconStyles.js';
+import { initLoginButton } from './app/loginButton.js';
 import { initDebugTools } from './app/debugTools.js';
 import { initAudioMods } from './app/audioMods.js';
 import { logEvent } from './app/debugLog.js';
@@ -86,6 +87,7 @@ async function boot() {
             <div class="spx-songbar" id="spxSongBar"><div class="spx-songbar-empty"></div><div class="spx-songbar-fill"></div><div class="spx-songbar-hit" id="spxSongBarHit"></div><div class="spx-songbar-marker"></div></div>
             <button class="ui-element spx-nav bs-host" id="spxPrev" type="button" aria-label="Previous song"><svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14L6 12z"/></svg></button>
             <button class="ui-element spx-nav bs-host" id="spxNext" type="button" aria-label="Next song"><svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l12-7z"/></svg></button>
+            <button type="button" class="spx-login bs-host" id="spxLogin" aria-label="Log in with Spotify" aria-pressed="false" aria-expanded="false" title="Log in with Spotify"><svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg></button>
             <div class="ui-element spx-volume" id="spxVolume">
                 <button type="button" class="spx-vol-btn bs-host" aria-label="Volume" aria-expanded="false" data-level="high">
                     <svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w1" d="M16 9.5a4 4 0 0 1 0 5"/><path class="w2" d="M18.5 7a7.5 7.5 0 0 1 0 10"/><path class="w3" d="M21 4.5a11 11 0 0 1 0 15"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -242,7 +244,7 @@ async function boot() {
     // position to the engine: app.css switches that item's own dev-panel position rules off while it is managed (`:not(.ui-mode-flow)`). Buttons also get an Icon
     // size (`icon` block); the canvas layers are placed by timeline.js unless managed, and keep their size / colours from the dev panel.
     const unmanaged = { position: { mode: 'flow', parent: 'spxApp' } }; // flow needs a parent id; spxApp is not an engine element, so the DOM-parent check does not apply
-    [['spxShuffle', 'Shuffle Button', 'button'], ['spxSongData', 'Song Data Button', 'button'], ['spxFilter', 'Filter Button', 'button'], ['spxSearch', 'Search Button', 'button'], ['spxDevice', 'Play On Device Button', 'button'], ['spxAddPlaylist', 'Add To Playlist Button', 'button'], ['spxPlayGlyph', 'Play Button', 'button'],
+    [['spxLogin', 'Spotify Login Button', 'button'], ['spxShuffle', 'Shuffle Button', 'button'], ['spxSongData', 'Song Data Button', 'button'], ['spxFilter', 'Filter Button', 'button'], ['spxSearch', 'Search Button', 'button'], ['spxDevice', 'Play On Device Button', 'button'], ['spxAddPlaylist', 'Add To Playlist Button', 'button'], ['spxPlayGlyph', 'Play Button', 'button'],
         ['spxSongBar', 'Song Timeline (Under The Cover)', 'container'],
         ['spxLayerScrub', 'Scrub Line', 'container'], ['spxLayerSongdata', 'Song Data Text And Icons', 'container'], ['spxLayerDate', 'Song Add Date', 'container'], ['spxLayerScale', 'Timeline Scale (Numbers And Ticks)', 'container'],
         ['spxTicks', 'Song Ticks', 'container'], ['spxBgFx', 'Background Animation', 'container'], ['spxBg', 'Background', 'container'],
@@ -436,6 +438,18 @@ async function boot() {
     // Volume (top right): scales the scrub clips. Spotify's embedded player has no volume method, so at exactly
     // 0 % the song player is simply stopped and not started (a full mute); above 0 it plays at its own level.
     let apl = null; // Add To Playlist (below)
+    let lgn = null; // Spotify Login button (below)
+    // The login button sits top left, above Volume: the left-hand buttons start this far down while it is shown.
+    const loginOffset = () => {
+        const b = el('spxLogin');
+        if (b.hidden || b.classList.contains('ro-off') || !setting('checkboxLoginButtonEnabled')) return 0;
+        return ((b.classList.contains('ui-icon') && parseFloat(b.style.getPropertyValue('--ui-icon-size'))) || setting('sliderLoginIconSize')) + 20;
+    };
+    const applyLoginOffset = () => {
+        const y = loginOffset();
+        el('spxApp').style.setProperty('--spx-login-offset', y + 'px');
+        el('spxVolume').style.translate = (setting('sliderVolEdgeOffset') - 14) + 'px ' + y + 'px'; // the whole volume UI; 14 px is the layout's own left offset
+    };
     let dp = null; // Play On Device (below): while a device plays, the slider is that device's volume and the scrub clips keep this browser's level
     const volume = initVolume({
         root: el('spxVolume'),
@@ -823,6 +837,7 @@ async function boot() {
             { k: 'SongData', host: el('spxSongData'), kind: 'plain', opVar: '--spx-sd-off-op', onVar: '--spx-sd-on-op' },
             { k: 'AddPlaylist', host: el('spxAddPlaylist'), kind: 'plain', opVar: '--spx-addpl-off-op', onVar: '--spx-addpl-on-op' }, // Add To Playlist: on = its panel is open
             { k: 'Device', host: el('spxDevice'), kind: 'plain', opVar: '--spx-device-off-op', onVar: '--spx-device-on-op' }, // Play On Device: on = a device is playing
+            { k: 'Login', host: el('spxLogin'), kind: 'plain', opVar: '--spx-login-off-op', onVar: '--spx-login-on-op' }, // Spotify Login: on = logged in
             { k: 'Start', host: el('spxStartBtn'), kind: 'start' }, // the start screen's Start button: colour + opacity only (it has its own animation group, not the bs one)
         ];
         targets.forEach(t => {
@@ -978,6 +993,23 @@ async function boot() {
             ap.setProperty('--spx-addpl-color', setting('colorAddPlaylistIcon')); ap.setProperty('--spx-addpl-on-color', setting('colorAddPlaylistOn'));
             if (apl) apl.applySettings();
         }
+        {   // Spotify Login button (top left): its own look
+            const ap = el('spxApp').style;
+            el('spxLogin').hidden = !setting('checkboxLoginButtonEnabled');
+            applyLoginIcon(el('spxLogin').querySelector('svg'), iconIndex(setting('selectLoginIconStyle')));
+            el('spxLogin').style.setProperty('--bs-size', setting('sliderLoginIconSize') + 'px');
+            ap.setProperty('--spx-login-icon', setting('sliderLoginIconSize') + 'px'); ap.setProperty('--spx-login-x', setting('sliderLoginIconOffsetX') + 'px'); ap.setProperty('--spx-login-y', setting('sliderLoginIconOffsetY') + 'px');
+            ap.setProperty('--spx-login-edge', setting('sliderLoginEdgeOffset') + 'px');
+            ap.setProperty('--spx-login-off-op', String(setting('sliderLoginOffOpacity') / 100)); ap.setProperty('--spx-login-on-op', String(setting('sliderLoginOnOpacity') / 100));
+            ap.setProperty('--spx-login-color', setting('colorLoginIcon')); ap.setProperty('--spx-login-on-color', setting('colorLoginOn'));
+            if (lgn) lgn.applySettings();
+        }
+        // Live-site gates: for a visitor, a gated button is hidden here (switching a button's Enabled off does not hide every one of them)
+        [['checkboxPlayButtonEnabled', ['spxPlayGlyph']], ['checkboxNavButtonEnabled', ['spxPrev', 'spxNext']], ['checkboxVolumeButtonEnabled', ['spxVolume']],
+            ['checkboxDeviceButtonEnabled', ['spxDevice']], ['checkboxShuffleButtonEnabled', ['spxShuffle']], ['checkboxSongDataEnabled', ['spxSongData']],
+            ['checkboxFilterButtonEnabled', ['spxFilter']], ['checkboxSearchButtonEnabled', ['spxSearch']], ['checkboxSongBarEnabled', ['spxSongBar']],
+            ['checkboxAddPlaylistButtonEnabled', ['spxAddPlaylist']], ['checkboxLoginButtonEnabled', ['spxLogin']],
+        ].forEach(([key, ids]) => ids.forEach(id => el(id).classList.toggle('spx-live-off', liveOff(key))));
         placeNav(); // the edge offset is a setting
         el('spxApp').style.setProperty('--spx-shuffle-icon', setting('sliderShuffleIconSize') + 'px');
         el('spxApp').style.setProperty('--spx-shuffle-x', setting('sliderShuffleIconOffsetX') + 'px');
@@ -1011,9 +1043,10 @@ async function boot() {
         sbStyle.setProperty('--sb-mop', String(setting('sliderSongBarMarkerOpacity') / 100));
         el('spxSongBar').classList.toggle('off', !sbOn);
         el('spxSongBar').classList.toggle('marker', !!setting('checkboxSongBarMarker'));
+        if (stackReady) layoutStack(); // after every button's shown / hidden state is set
         applyGlobalOverride(); // last, so a ticked button's override wins over its own styling
         el('spxApp').style.setProperty('--spx-shuffle-edge', setting('sliderShuffleEdgeOffset') + 'px');
-        el('spxVolume').style.translate = (setting('sliderVolEdgeOffset') - 14) + 'px 0px'; // the whole volume UI; 14 px is the layout's own left offset
+        applyLoginOffset();
         applyNavIcon(el('spxPrev').querySelector('svg'), iconIndex(setting('selectNavIconStyle')), true);
         applyNavIcon(el('spxNext').querySelector('svg'), iconIndex(setting('selectNavIconStyle')), false);
         applyCoverGlyph(el('spxPlayGlyph').querySelector('svg'), iconIndex(setting('selectPlayIconStyle')), iconIndex(setting('selectPauseIconStyle')));
@@ -1221,7 +1254,7 @@ async function boot() {
     // ---- input ---------------------------------------------------------------------------
     // Desktop: wheel = scrub (a notch moves the playhead N px along the current scale), click on the
     // timeline = jump, click-drag = zoom around the playhead. Touch: drag = scrub, pinch = zoom, tap = jump.
-    const inUi = t => t.closest && t.closest('#devPanel, #spxInspectorPanel, #spxFilterPanel, #spxSearchPanel, #spxDevicePanel, #spxAddPlaylistPanel, #spxCover, #spxVolume, #spxSongBar, a, button, input, select, textarea');
+    const inUi = t => t.closest && t.closest('#devPanel, #spxInspectorPanel, #spxFilterPanel, #spxSearchPanel, #spxDevicePanel, #spxAddPlaylistPanel, #spxLoginPanel, #spxCover, #spxVolume, #spxSongBar, a, button, input, select, textarea');
     // The title/artist/album lines are selectable text: a drag that starts on them selects it instead of zooming.
     const inText = t => t.closest && t.closest('.spx-title, .spx-artist, .spx-meta');
     window.addEventListener('wheel', e => {
@@ -1252,7 +1285,7 @@ async function boot() {
     const zOfBtn = b => { for (let n = b; n && n !== document.body; n = n.parentElement) { const z = parseInt(getComputedStyle(n).zIndex, 10); if (Number.isFinite(z)) return z; } return 0; };
     // Play On Device and Add To Playlist come first (they have no click tolerance): a press inside their own box must not go to another button whose tolerance zone reaches it.
     const buttonUnder = (x, y) => {
-        const hits = [el('spxDevice'), el('spxAddPlaylist'), el('spxVolume').querySelector('.spx-vol-btn'), el('spxPrev'), el('spxNext'), el('spxCover'), el('spxShuffle'), el('spxSongData'), el('spxFilter'), el('spxSearch'), el('spxTitleLink'), el('spxStartBtn')].filter(b => {
+        const hits = [el('spxLogin'), el('spxDevice'), el('spxAddPlaylist'), el('spxVolume').querySelector('.spx-vol-btn'), el('spxPrev'), el('spxNext'), el('spxCover'), el('spxShuffle'), el('spxSongData'), el('spxFilter'), el('spxSearch'), el('spxTitleLink'), el('spxStartBtn')].filter(b => {
             const r = b.getBoundingClientRect(), p = clickTolOf(b);
             return x >= r.left - p && x <= r.right + p && y >= r.top - p && y <= r.bottom + p;
         });
@@ -1272,7 +1305,7 @@ async function boot() {
     window.addEventListener('pointerdown', e => {
         redirectBtn = null;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
-        if (e.target.closest && e.target.closest('button, a, input, select, textarea, #devPanel, #spxInspectorPanel, #spxFilterPanel, #spxDevicePanel, #spxAddPlaylistPanel, #spxVolume, #spxSongBar')) return;
+        if (e.target.closest && e.target.closest('button, a, input, select, textarea, #devPanel, #spxInspectorPanel, #spxFilterPanel, #spxDevicePanel, #spxAddPlaylistPanel, #spxLoginPanel, #spxVolume, #spxSongBar')) return;
         redirectBtn = buttonUnder(e.clientX, e.clientY) || null;
     }, true);
     window.addEventListener('click', e => {
@@ -1451,7 +1484,11 @@ async function boot() {
     const STACK_LEFT = [['spxDevice', 'checkboxDeviceButtonEnabled', 'sliderDeviceIconSize'], ['spxAddPlaylist', 'checkboxAddPlaylistButtonEnabled', 'sliderAddPlaylistIconSize']];
     const STACK_ITEMS = [...STACK_RIGHT, ...STACK_LEFT], STACK_IDS = new Set(STACK_ITEMS.map(x => x[0]));
     stackReady = true;
-    const stackShown = id => { const it = STACK_ITEMS.find(x => x[0] === id); return !!it && !!setting(it[1]); };
+    const stackShown = id => { const it = STACK_ITEMS.find(x => x[0] === id); return !!it && !!setting(it[1]) && !el(id).classList.contains('ro-off'); };
+    // A visitor never sees a gap: when a button in either column is hidden for visitors (live-site gate, or the Deployed render-order list) the columns are stacked,
+    // whatever Stack Shown Buttons says. Dev mode is unaffected.
+    const hiddenForVisitors = () => !document.documentElement.classList.contains('dev-mode') && ([...STACK_ITEMS, ['spxLogin', 'checkboxLoginButtonEnabled'], ['spxVolume', 'checkboxVolumeButtonEnabled']]
+        .some(([id, key]) => liveOff(key) || el(id).classList.contains('ro-off')));
     // A button the owner placed in the Inspector is anchored to another one ("relative" mode: Shuffle -> Song Data -> Filter ...). With Stack Shown Buttons on, a button whose anchor is
     // hidden would lose its anchor; instead it is pointed at the nearest SHOWN button further up its chain (same offsets / gap, so the spacing is the one the owner set), or, when the
     // chain ends at a hidden button that sits at the screen edge, takes over that button's position. Runtime only: stackSaved remembers what the owner set, and capture / Sync save that.
@@ -1476,13 +1513,15 @@ async function boot() {
     function layoutStack() {
         const RIGHT = STACK_RIGHT, LEFT = STACK_LEFT;
         [...RIGHT, ...LEFT].forEach(([id]) => el(id).style.removeProperty('--spx-stack-top'));
-        stackRepoint(!!setting('checkboxStackShownButtons'));
-        if (!setting('checkboxStackShownButtons')) return;
+        const stack = !!setting('checkboxStackShownButtons') || hiddenForVisitors();
+        stackRepoint(stack);
+        if (!stack) return;
         const volIc = parseFloat(el('spxApp').style.getPropertyValue('--spx-vol-icon')) || 24;
         const box = ([id, , sz]) => { const b = el(id); return (b.classList.contains('ui-icon') ? parseFloat(b.style.getPropertyValue('--ui-icon-size')) || setting(sz) : setting(sz)) + 20; };
-        const run = (list, y0) => { let y = y0; list.forEach(it => { if (!setting(it[1])) return; el(it[0]).style.setProperty('--spx-stack-top', y + 'px'); y += box(it); }); };
+        const run = (list, y0) => { let y = y0; list.forEach(it => { if (!stackShown(it[0])) return; el(it[0]).style.setProperty('--spx-stack-top', y + 'px'); y += box(it); }); };
         run(RIGHT, 14 + (volIc + 20 - (setting('sliderShuffleIconSize') + 20)) / 2);
-        run(LEFT, 14 + (setting('checkboxVolumeButtonEnabled') ? volIc + 20 : 0));
+        const volHidden = liveOff('checkboxVolumeButtonEnabled') || el('spxVolume').classList.contains('ro-off'); // switched off with Enabled it is still on screen
+        run(LEFT, 14 + loginOffset() + (volHidden ? 0 : volIc + 20));
     }
     { // an icon size chosen in the UI Layout Inspector changes a button's box without going through applyLook: re-stack when any of them resizes
         const ro = new ResizeObserver(() => layoutStack());
@@ -1491,6 +1530,9 @@ async function boot() {
         const mo2 = new MutationObserver(again);
         STACK_ITEMS.forEach(([id]) => mo2.observe(el(id), { attributes: true, attributeFilter: ['style'] }));
     }
+    lgn = initLoginButton({ button: el('spxLogin') });
+    lgn.applySettings();
+    new ResizeObserver(() => { applyLoginOffset(); layoutStack(); }).observe(el('spxLogin')); // an Inspector icon size changes its box
     const filterBtn = el('spxFilter');
     flt = createFilter(songs, { host: document.body, onChange: o => { if (o && o.layout) placeFilterPanel(); else onFilterChanged(); } });
     function placeFilterPanel() {
@@ -1530,14 +1572,13 @@ async function boot() {
         syncFilterUi();
     });
     document.addEventListener('pointerdown', e => {
-        if (flt.open && setting('checkboxFilterCloseOnOutside') && !setting('checkboxFilterPanelKeepVisible') && !flt.panel.contains(e.target) && !filterBtn.contains(e.target)) {
+        if (flt.open && setting('checkboxFilterClickToExit') && !setting('checkboxFilterPanelKeepVisible') && !flt.panel.contains(e.target) && !filterBtn.contains(e.target)) {
             flt.setOpen(false); syncFilterUi();
-            if (setting('checkboxFilterClickToExit')) { // Click To Exit: this press only closes the panel; it must not scrub, change song or press the button under it
-                e.stopPropagation(); redirectBtn = null;
-                const eat = ev => { ev.stopPropagation(); ev.preventDefault(); window.removeEventListener('click', eat, true); clearTimeout(t); };
-                const t = setTimeout(() => window.removeEventListener('click', eat, true), 800);
-                window.addEventListener('click', eat, true);
-            }
+            // Click To Exit: this press only closes the panel; it must not scrub, change song or press the button under it
+            e.stopPropagation(); redirectBtn = null;
+            const eat = ev => { ev.stopPropagation(); ev.preventDefault(); window.removeEventListener('click', eat, true); clearTimeout(t); };
+            const t = setTimeout(() => window.removeEventListener('click', eat, true), 800);
+            window.addEventListener('click', eat, true);
         }
     }, true);
     window.addEventListener('resize', () => { if (flt.open) placeFilterPanel(); if (srch && srch.open) placeSearchPanel(); });
@@ -1755,6 +1796,7 @@ async function boot() {
     let coverDown = null;
     el('spxCover').addEventListener('pointerdown', e => { coverDown = [e.clientX, e.clientY]; });
     el('spxCover').addEventListener('click', e => {
+        if (liveOff('checkboxPlayButtonEnabled')) return; // live-site gate: no play button for visitors
         if (coverDown && e.detail > 0 && Math.hypot(e.clientX - coverDown[0], e.clientY - coverDown[1]) > 4) return; // dragged to select: not a click
         togglePlayback();
     });

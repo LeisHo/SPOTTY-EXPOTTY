@@ -125,7 +125,7 @@ export function initDevicePlayer({ button, api, player, volume }) {
 
     // Reload: pick the remembered device again when it is still there (off by default).
     async function restore() {
-        if (!setting('checkboxDeviceRemember') || !isLoggedIn()) return;
+        if (!setting('checkboxDeviceButtonEnabled') || !setting('checkboxDeviceRemember') || !isLoggedIn()) return;
         let saved = null; try { saved = JSON.parse(localStorage.getItem(REMEMBER) || 'null'); } catch (e) { /* storage blocked */ }
         if (!saved) return;
         try { const list = await api.list(); const d = list.find(x => x.id === saved.id && !x.isThis); if (d && !target()) { api.set(d); sync(); } }

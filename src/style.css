@@ -1216,6 +1216,9 @@
        subgroup, at any depth — direct correction 2026-09-28. */
     .dev-section-group-disabled > .dev-section-content { display: none !important; }
     .dev-group-toggle-checkbox { margin-right: 4px; cursor: pointer; flex-shrink: 0; }
+    /* Live-site gate: round and orange, so it can't be mistaken for the Enabled box beside it */
+    input[type="checkbox"].dev-group-live-checkbox { appearance: none; -webkit-appearance: none; width: 13px; height: 13px; min-width: 13px; margin: 0 4px 0 2px; padding: 0; border: 2px solid #ff9f1c; border-radius: 50%; background: transparent; cursor: pointer; flex-shrink: 0; vertical-align: middle; }
+    input[type="checkbox"].dev-group-live-checkbox:checked { background: #ff9f1c; box-shadow: inset 0 0 0 2px #14161a; }
 
 /* ============================================================
    PART 2 -- SPOTTY EXPOTTY's own styling goes below this line.
