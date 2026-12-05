@@ -1592,3 +1592,5 @@ Per workspace-wide CLAUDE.md S13a (corrected same day, direct request: "match th
 - Side buttons are not shown while the app is loading.
 - Saved dev settings: Spotify Login Button group moved inside BUTTONS.
 - Tested in a local browser (saved settings applied by script, plus a temporary visitor copy for the login button). Not tested: a real phone, the deployed site.
+
+2026-12-05 - Repo data cleanup: removed the non-diary playlist CSVs (only data/Exportify Export/Tingo Tango/ stays) and added .gitignore entries for them and for the raw Spotify export folders. data/listening-by-year/ was removed by mistake and restored unchanged. A script for rewriting the old history was written outside the repo; not run yet.
