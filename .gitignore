@@ -15,9 +15,8 @@ data/raw/
 datalog/
 data-explorer/fun-stats.json
 
-# Public repo: only the song diary data is committed (diary playlists + data/processed/).
+# Playlists: only the diary playlists (Tingo Tango) are committed.
 data/Exportify Export/*.csv
-data/listening-by-year/
 data/Spotify Account Data/
 data/Spotify Extended Streaming History/
 data/Spotify Technical Log Information/
