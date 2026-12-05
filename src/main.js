@@ -1257,8 +1257,25 @@ async function boot() {
     const inUi = t => t.closest && t.closest('#devPanel, #spxInspectorPanel, #spxFilterPanel, #spxSearchPanel, #spxDevicePanel, #spxAddPlaylistPanel, #spxLoginPanel, #spxCover, #spxVolume, #spxSongBar, a, button, input, select, textarea');
     // The title/artist/album lines are selectable text: a drag that starts on them selects it instead of zooming.
     const inText = t => t.closest && t.closest('.spx-title, .spx-artist, .spx-meta');
+    // Highlighting the song name, artist or album comes first. (1) The graph's canvas can be in front of those lines (render order), so while the
+    // mouse is over their letters the canvas lets the press through. (2) While a press that began on them is held, the wheel does nothing, and
+    // releasing after a drag is not a click (no Spotify link, no button underneath).
+    const overText = (x, y) => ['spxTitle', 'spxArtist', 'spxMeta'].some(id => {
+        const n = el(id);
+        if (n.classList.contains('ro-off') || !n.textContent) return false;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        return Array.from(rg.getClientRects()).some(r => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
+    });
+    let textPress = null, textDragged = false;
+    window.addEventListener('pointermove', e => {
+        if (textPress) { if (Math.hypot(e.clientX - textPress.x, e.clientY - textPress.y) > 4) textPress.moved = true; return; }
+        if (e.pointerType !== 'touch' && !e.buttons) el('spxTimeline').classList.toggle('spx-pass', overText(e.clientX, e.clientY));
+    }, true);
+    window.addEventListener('pointerdown', e => { textDragged = false; textPress = e.button === 0 && inText(e.target) ? { x: e.clientX, y: e.clientY, moved: false } : null; }, true);
+    ['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, () => { if (textPress) textDragged = textPress.moved; textPress = null; }, true));
+    window.addEventListener('click', e => { if (textDragged && e.detail > 0) { textDragged = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
     window.addEventListener('wheel', e => {
-        if (inUi(e.target)) return;
+        if (inUi(e.target) || textPress) return;
         e.preventDefault();
         const unit = e.deltaMode === 1 ? e.deltaY / 3 : e.deltaY / 100;
         if (setting('checkboxScrollZoomEnabled')) { // Scroll To Zoom: the wheel zooms around the playhead, like a click-drag

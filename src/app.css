@@ -57,6 +57,7 @@
 .spx-cover.playing:hover .spx-cover-glyph { opacity: .9; background: #0003; }
 
 .spx-timeline { display: block; cursor: default; touch-action: none; user-select: none; }
+.spx-timeline.spx-pass { pointer-events: none !important; } /* the mouse is over the song text behind the graph (main.js overText) */
 
 /* Spotify's embedded player must exist to play audio, but its UI is never shown. It has to stay
    ON-SCREEN to play: parked at left:-10000px it never produced audio (tested). So it sits in the
@@ -348,6 +349,6 @@
 .spx-srch-input { width: 100%; box-sizing: border-box; padding: 5px 8px; border: 1px solid #ffffff33; border-radius: 6px; background: #0000004d; color: inherit; font: inherit; outline: none; }
 .spx-srch-input:focus { border-color: var(--srch-accent); }
 
-/* While the app is still loading the side buttons are not shown (main.js drops .spx-loading when the start button appears) */
-.spx-app.spx-loading :is(.spx-login, .spx-volume, .spx-shuffle, .spx-songdata, .spx-filter, .spx-device, .spx-addpl, .spx-search),
-.spx-app.spx-loading :is(.spx-login, .spx-volume, .spx-shuffle, .spx-songdata, .spx-filter, .spx-device, .spx-addpl, .spx-search) * { visibility: hidden !important; }
+/* While the app is still loading the side buttons, prev / next and the play triangle are not shown (main.js drops .spx-loading when the start button appears) */
+.spx-app.spx-loading :is(.spx-login, .spx-volume, .spx-shuffle, .spx-songdata, .spx-filter, .spx-device, .spx-addpl, .spx-search, .spx-nav, .spx-play-glyph),
+.spx-app.spx-loading :is(.spx-login, .spx-volume, .spx-shuffle, .spx-songdata, .spx-filter, .spx-device, .spx-addpl, .spx-search, .spx-nav, .spx-play-glyph) * { visibility: hidden !important; }
