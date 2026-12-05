@@ -47,6 +47,7 @@ project-authored.
 - `data/processed/cover-colors.json` — album cover colours keyed by track id (see above).
 - `data/processed/itunes-previews.json` — iTunes 30 s preview links keyed by Spotify track id, for songs with no Deezer clip (638 links). `scripts/active/merge_itunes_previews.py` puts them on `timeline.json` as `u` (683 song rows). **Re-run it after every `build_timeline.py`**, like the cover merge.
 - `data/Exportify Export/` — the source CSVs; read-only inputs.
+- `data/listening-by-year/` — yearly CSVs of the full audio listening history (published at the owner's request, 2026-12-05; public). Never add the IP address, platform or country columns, and never commit the raw Spotify export folders. The app does not read these.
 
 ## Untouchable systems
 
