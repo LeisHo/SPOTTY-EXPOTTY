@@ -193,6 +193,7 @@
     "checkboxOverrideNext": true,
     "checkboxOverrideLast": true,
     "checkboxOverrideShuffle": true,
+    "checkboxOverrideLogin": true,
     "checkboxOverrideVolume": true,
     "checkboxOverrideFilter": true,
     "checkboxOverrideSearch": true,
@@ -315,6 +316,24 @@
     "sliderAddPlaylistPanelBgOpacity": 92,
     "sliderAddPlaylistPanelBlur": 6,
     "colorAddPlaylistPanelAccent": "#ffffff",
+    "checkboxLoginButtonEnabled": true,
+    "selectLoginIconStyle": "0",
+    "sliderLoginIconSize": 25,
+    "sliderLoginIconOffsetX": 0,
+    "sliderLoginIconOffsetY": 0,
+    "sliderLoginEdgeOffset": 0,
+    "sliderLoginOffOpacity": 45,
+    "sliderLoginOnOpacity": 100,
+    "colorLoginIcon": "#f2f2f2",
+    "colorLoginOn": "#1db954",
+    "sliderLoginPanelWidth": 220,
+    "sliderLoginPanelFontSize": 13,
+    "sliderLoginPanelOffsetX": 6,
+    "sliderLoginPanelOffsetY": 0,
+    "colorLoginPanelBg": "#14161a",
+    "sliderLoginPanelBgOpacity": 92,
+    "sliderLoginPanelBlur": 6,
+    "colorLoginPanelAccent": "#1db954",
     "checkboxStackShownButtons": false,
     "checkboxSearchButtonEnabled": false,
     "selectSearchIconStyle": "1",
@@ -390,7 +409,6 @@
     "checkboxFilterMinMaxBold": false,
     "sliderFilterMinMaxLetterSpacing": 0,
     "sliderFilterMinMaxOffsetY": -6,
-    "checkboxFilterCloseOnOutside": true,
     "checkboxFilterClickToExit": true,
     "sliderFilterPanelWidth": 260,
     "sliderFilterPanelFontSize": 0,
@@ -689,13 +707,24 @@
     "sliderStartPlayLiftPressPx": 2,
     "sliderStartPlayLiftShadowBlur": 14,
     "sliderStartPlayLiftShadowOpacity": 0.5,
+    "checkboxLivePlay": true,
+    "checkboxLiveNav": true,
+    "checkboxLiveVolume": true,
+    "checkboxLiveDevice": true,
+    "checkboxLiveShuffle": true,
+    "checkboxLiveSongData": false,
+    "checkboxLiveFilter": false,
+    "checkboxLiveSearch": true,
+    "checkboxLiveSongBar": true,
+    "checkboxLiveAddPlaylist": true,
+    "checkboxLiveLogin": true,
     "listPickerRenderOrder": "{\"items\":[{\"key\":\"cover\",\"name\":\"Album Cover\",\"on\":true},{\"key\":\"ticks\",\"name\":\"Song Ticks\",\"on\":true},{\"key\":\"play\",\"name\":\"Play Button\",\"on\":true,\"group\":\"MAIN BUTTONS\"},{\"key\":\"nav\",\"name\":\"Next And Last Song Buttons\",\"on\":true,\"group\":\"MAIN BUTTONS\"},{\"key\":\"title\",\"name\":\"Song Title\",\"on\":true,\"group\":\"MAIN TEXT\"},{\"key\":\"artist\",\"name\":\"Artist\",\"on\":true,\"group\":\"MAIN TEXT\"},{\"key\":\"meta\",\"name\":\"Album And Date Line\",\"on\":true,\"group\":\"MAIN TEXT\"},{\"key\":\"scrub\",\"name\":\"Scrub Line\",\"on\":true,\"group\":\"GRAPH\"},{\"key\":\"graph\",\"name\":\"Graph\",\"on\":true,\"group\":\"GRAPH\"},{\"key\":\"songbar\",\"name\":\"Song Timeline (Under The Cover)\",\"on\":true,\"group\":\"GRAPH\"},{\"key\":\"date\",\"name\":\"Song Add Date\",\"on\":true,\"group\":\"GRAPH\"},{\"key\":\"songdata\",\"name\":\"Song Data Text And Icons\",\"on\":true,\"group\":\"GRAPH\"},{\"key\":\"scale\",\"name\":\"Timeline Scale (Numbers And Ticks)\",\"on\":true,\"group\":\"GRAPH\"},{\"key\":\"volume\",\"name\":\"Volume Button\",\"on\":true,\"group\":\"TOP BUTTONS\"},{\"key\":\"device\",\"name\":\"Play On Device Button\",\"on\":true,\"group\":\"TOP BUTTONS\"},{\"key\":\"shuffle\",\"name\":\"Shuffle Button\",\"on\":true,\"group\":\"TOP BUTTONS\"},{\"key\":\"songdatabtn\",\"name\":\"Song Data Button\",\"on\":true,\"group\":\"TOP BUTTONS\"},{\"key\":\"filter\",\"name\":\"Filter Button\",\"on\":true,\"group\":\"TOP BUTTONS\"},{\"key\":\"search\",\"name\":\"Search Button\",\"on\":false,\"group\":\"TOP BUTTONS\"},{\"key\":\"bgfx\",\"name\":\"Background Animation\",\"on\":true,\"group\":\"BACKGROUND\"},{\"key\":\"bg\",\"name\":\"Background\",\"on\":true,\"group\":\"BACKGROUND\"}],\"groupOrder\":[\"MAIN BUTTONS\",\"MAIN TEXT\",\"GRAPH\",\"TOP BUTTONS\",\"BACKGROUND\"],\"defaultName\":null,\"topOrder\":[\"g:MAIN BUTTONS\",\"g:MAIN TEXT\",\"g:GRAPH\",\"i:cover\",\"g:TOP BUTTONS\",\"i:ticks\",\"g:BACKGROUND\"]}",
     "checkboxClickOrderFollowsRender": false,
     "listPickerRenderOrderDeployed": "{\"items\":[{\"key\":\"volume\",\"name\":\"Volume Button\",\"on\":true},{\"key\":\"shuffle\",\"name\":\"Shuffle Button\",\"on\":true},{\"key\":\"songdatabtn\",\"name\":\"Song Data Button\",\"on\":true},{\"key\":\"filter\",\"name\":\"Filter Button\",\"on\":true},{\"key\":\"search\",\"name\":\"Search Button\",\"on\":true},{\"key\":\"device\",\"name\":\"Play On Device Button\",\"on\":true},{\"key\":\"nav\",\"name\":\"Next And Last Song Buttons\",\"on\":true},{\"key\":\"songbar\",\"name\":\"Song Timeline (Under The Cover)\",\"on\":true},{\"key\":\"scrub\",\"name\":\"Scrub Line\",\"on\":true},{\"key\":\"songdata\",\"name\":\"Song Data Text And Icons\",\"on\":true},{\"key\":\"date\",\"name\":\"Song Add Date\",\"on\":true},{\"key\":\"scale\",\"name\":\"Timeline Scale (Numbers And Ticks)\",\"on\":true},{\"key\":\"graph\",\"name\":\"Graph\",\"on\":true},{\"key\":\"meta\",\"name\":\"Album And Date Line\",\"on\":true},{\"key\":\"artist\",\"name\":\"Artist\",\"on\":true},{\"key\":\"title\",\"name\":\"Song Title\",\"on\":true},{\"key\":\"play\",\"name\":\"Play Button\",\"on\":true},{\"key\":\"cover\",\"name\":\"Album Cover\",\"on\":true},{\"key\":\"ticks\",\"name\":\"Song Ticks\",\"on\":true},{\"key\":\"bgfx\",\"name\":\"Background Animation\",\"on\":true},{\"key\":\"bg\",\"name\":\"Background\",\"on\":true}],\"groupOrder\":[],\"defaultName\":null}"
   },
   "layout": {
     "left": 102,
-    "top": 75,
+    "top": 53,
     "width": 538,
     "height": 671
   },
@@ -5291,10 +5320,6 @@
                     "items": [
                       {
                         "type": "row",
-                        "key": "checkboxFilterButtonEnabled"
-                      },
-                      {
-                        "type": "row",
                         "key": "checkboxFilterNameLengths"
                       },
                       {
@@ -5486,10 +5511,6 @@
                             {
                               "type": "row",
                               "key": "checkboxFilterPanelKeepVisible"
-                            },
-                            {
-                              "type": "row",
-                              "key": "checkboxFilterCloseOnOutside"
                             },
                             {
                               "type": "row",
@@ -5748,7 +5769,6 @@
                           ],
                           "rowKeys": [
                             "checkboxFilterPanelKeepVisible",
-                            "checkboxFilterCloseOnOutside",
                             "checkboxFilterPanelResizeX",
                             "checkboxFilterPanelResizeY",
                             "checkboxFilterPanelScrollable",
@@ -6268,7 +6288,6 @@
                       }
                     ],
                     "rowKeys": [
-                      "checkboxFilterButtonEnabled",
                       "checkboxFilterNameLengths",
                       "checkboxFilterSongLength",
                       "checkboxFilterSongDate",
@@ -6446,10 +6465,6 @@
                           {
                             "type": "row",
                             "key": "checkboxFilterPanelKeepVisible"
-                          },
-                          {
-                            "type": "row",
-                            "key": "checkboxFilterCloseOnOutside"
                           },
                           {
                             "type": "row",
@@ -6708,7 +6723,6 @@
                         ],
                         "rowKeys": [
                           "checkboxFilterPanelKeepVisible",
-                          "checkboxFilterCloseOnOutside",
                           "checkboxFilterPanelResizeX",
                           "checkboxFilterPanelResizeY",
                           "checkboxFilterPanelScrollable",
@@ -7628,6 +7642,10 @@
                       {
                         "type": "row",
                         "key": "checkboxOverrideAddPlaylist"
+                      },
+                      {
+                        "type": "row",
+                        "key": "checkboxOverrideLogin"
                       }
                     ],
                     "rowKeys": [
@@ -7644,7 +7662,8 @@
                       "sliderGlobalOverrideOpacity",
                       "sliderGlobalOverrideOnOpacity",
                       "checkboxOverrideSearch",
-                      "checkboxOverrideAddPlaylist"
+                      "checkboxOverrideAddPlaylist",
+                      "checkboxOverrideLogin"
                     ],
                     "subgroups": [
                       {
@@ -9075,10 +9094,6 @@
                   "items": [
                     {
                       "type": "row",
-                      "key": "checkboxFilterButtonEnabled"
-                    },
-                    {
-                      "type": "row",
                       "key": "checkboxFilterNameLengths"
                     },
                     {
@@ -9270,10 +9285,6 @@
                           {
                             "type": "row",
                             "key": "checkboxFilterPanelKeepVisible"
-                          },
-                          {
-                            "type": "row",
-                            "key": "checkboxFilterCloseOnOutside"
                           },
                           {
                             "type": "row",
@@ -9532,7 +9543,6 @@
                         ],
                         "rowKeys": [
                           "checkboxFilterPanelKeepVisible",
-                          "checkboxFilterCloseOnOutside",
                           "checkboxFilterPanelResizeX",
                           "checkboxFilterPanelResizeY",
                           "checkboxFilterPanelScrollable",
@@ -10052,7 +10062,6 @@
                     }
                   ],
                   "rowKeys": [
-                    "checkboxFilterButtonEnabled",
                     "checkboxFilterNameLengths",
                     "checkboxFilterSongLength",
                     "checkboxFilterSongDate",
@@ -10230,10 +10239,6 @@
                         {
                           "type": "row",
                           "key": "checkboxFilterPanelKeepVisible"
-                        },
-                        {
-                          "type": "row",
-                          "key": "checkboxFilterCloseOnOutside"
                         },
                         {
                           "type": "row",
@@ -10492,7 +10497,6 @@
                       ],
                       "rowKeys": [
                         "checkboxFilterPanelKeepVisible",
-                        "checkboxFilterCloseOnOutside",
                         "checkboxFilterPanelResizeX",
                         "checkboxFilterPanelResizeY",
                         "checkboxFilterPanelScrollable",
@@ -11400,6 +11404,10 @@
                     {
                       "type": "row",
                       "key": "checkboxOverrideAddPlaylist"
+                    },
+                    {
+                      "type": "row",
+                      "key": "checkboxOverrideLogin"
                     }
                   ],
                   "rowKeys": [
@@ -11416,7 +11424,8 @@
                     "sliderGlobalOverrideOpacity",
                     "sliderGlobalOverrideOnOpacity",
                     "checkboxOverrideSearch",
-                    "checkboxOverrideAddPlaylist"
+                    "checkboxOverrideAddPlaylist",
+                    "checkboxOverrideLogin"
                   ],
                   "subgroups": [
                     {
@@ -13157,6 +13166,102 @@
                   ]
                 }
               ]
+            }
+          },
+          {
+            "type": "group",
+            "section": {
+              "key": "desktop:Spotify Login Button",
+              "items": [
+                {
+                  "type": "row",
+                  "key": "selectLoginIconStyle"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginIconSize"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginIconOffsetX"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginIconOffsetY"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginEdgeOffset"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginOffOpacity"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginOnOpacity"
+                },
+                {
+                  "type": "row",
+                  "key": "colorLoginIcon"
+                },
+                {
+                  "type": "row",
+                  "key": "colorLoginOn"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginPanelWidth"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginPanelFontSize"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginPanelOffsetX"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginPanelOffsetY"
+                },
+                {
+                  "type": "row",
+                  "key": "colorLoginPanelBg"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginPanelBgOpacity"
+                },
+                {
+                  "type": "row",
+                  "key": "sliderLoginPanelBlur"
+                },
+                {
+                  "type": "row",
+                  "key": "colorLoginPanelAccent"
+                }
+              ],
+              "rowKeys": [
+                "selectLoginIconStyle",
+                "sliderLoginIconSize",
+                "sliderLoginIconOffsetX",
+                "sliderLoginIconOffsetY",
+                "sliderLoginEdgeOffset",
+                "sliderLoginOffOpacity",
+                "sliderLoginOnOpacity",
+                "colorLoginIcon",
+                "colorLoginOn",
+                "sliderLoginPanelWidth",
+                "sliderLoginPanelFontSize",
+                "sliderLoginPanelOffsetX",
+                "sliderLoginPanelOffsetY",
+                "colorLoginPanelBg",
+                "sliderLoginPanelBgOpacity",
+                "sliderLoginPanelBlur",
+                "colorLoginPanelAccent"
+              ],
+              "subgroups": []
             }
           }
         ],
@@ -16344,10 +16449,6 @@
                   "items": [
                     {
                       "type": "row",
-                      "key": "checkboxFilterButtonEnabled"
-                    },
-                    {
-                      "type": "row",
                       "key": "checkboxFilterNameLengths"
                     },
                     {
@@ -16539,10 +16640,6 @@
                           {
                             "type": "row",
                             "key": "checkboxFilterPanelKeepVisible"
-                          },
-                          {
-                            "type": "row",
-                            "key": "checkboxFilterCloseOnOutside"
                           },
                           {
                             "type": "row",
@@ -16801,7 +16898,6 @@
                         ],
                         "rowKeys": [
                           "checkboxFilterPanelKeepVisible",
-                          "checkboxFilterCloseOnOutside",
                           "checkboxFilterPanelResizeX",
                           "checkboxFilterPanelResizeY",
                           "checkboxFilterPanelScrollable",
@@ -17321,7 +17417,6 @@
                     }
                   ],
                   "rowKeys": [
-                    "checkboxFilterButtonEnabled",
                     "checkboxFilterNameLengths",
                     "checkboxFilterSongLength",
                     "checkboxFilterSongDate",
@@ -17499,10 +17594,6 @@
                         {
                           "type": "row",
                           "key": "checkboxFilterPanelKeepVisible"
-                        },
-                        {
-                          "type": "row",
-                          "key": "checkboxFilterCloseOnOutside"
                         },
                         {
                           "type": "row",
@@ -17761,7 +17852,6 @@
                       ],
                       "rowKeys": [
                         "checkboxFilterPanelKeepVisible",
-                        "checkboxFilterCloseOnOutside",
                         "checkboxFilterPanelResizeX",
                         "checkboxFilterPanelResizeY",
                         "checkboxFilterPanelScrollable",
@@ -18681,6 +18771,10 @@
                     {
                       "type": "row",
                       "key": "checkboxOverrideAddPlaylist"
+                    },
+                    {
+                      "type": "row",
+                      "key": "checkboxOverrideLogin"
                     }
                   ],
                   "rowKeys": [
@@ -18697,7 +18791,8 @@
                     "sliderGlobalOverrideOpacity",
                     "sliderGlobalOverrideOnOpacity",
                     "checkboxOverrideSearch",
-                    "checkboxOverrideAddPlaylist"
+                    "checkboxOverrideAddPlaylist",
+                    "checkboxOverrideLogin"
                   ],
                   "subgroups": [
                     {
@@ -20128,10 +20223,6 @@
                 "items": [
                   {
                     "type": "row",
-                    "key": "checkboxFilterButtonEnabled"
-                  },
-                  {
-                    "type": "row",
                     "key": "checkboxFilterNameLengths"
                   },
                   {
@@ -20323,10 +20414,6 @@
                         {
                           "type": "row",
                           "key": "checkboxFilterPanelKeepVisible"
-                        },
-                        {
-                          "type": "row",
-                          "key": "checkboxFilterCloseOnOutside"
                         },
                         {
                           "type": "row",
@@ -20585,7 +20672,6 @@
                       ],
                       "rowKeys": [
                         "checkboxFilterPanelKeepVisible",
-                        "checkboxFilterCloseOnOutside",
                         "checkboxFilterPanelResizeX",
                         "checkboxFilterPanelResizeY",
                         "checkboxFilterPanelScrollable",
@@ -21105,7 +21191,6 @@
                   }
                 ],
                 "rowKeys": [
-                  "checkboxFilterButtonEnabled",
                   "checkboxFilterNameLengths",
                   "checkboxFilterSongLength",
                   "checkboxFilterSongDate",
@@ -21283,10 +21368,6 @@
                       {
                         "type": "row",
                         "key": "checkboxFilterPanelKeepVisible"
-                      },
-                      {
-                        "type": "row",
-                        "key": "checkboxFilterCloseOnOutside"
                       },
                       {
                         "type": "row",
@@ -21545,7 +21626,6 @@
                     ],
                     "rowKeys": [
                       "checkboxFilterPanelKeepVisible",
-                      "checkboxFilterCloseOnOutside",
                       "checkboxFilterPanelResizeX",
                       "checkboxFilterPanelResizeY",
                       "checkboxFilterPanelScrollable",
@@ -22453,6 +22533,10 @@
                   {
                     "type": "row",
                     "key": "checkboxOverrideAddPlaylist"
+                  },
+                  {
+                    "type": "row",
+                    "key": "checkboxOverrideLogin"
                   }
                 ],
                 "rowKeys": [
@@ -22469,7 +22553,8 @@
                   "sliderGlobalOverrideOpacity",
                   "sliderGlobalOverrideOnOpacity",
                   "checkboxOverrideSearch",
-                  "checkboxOverrideAddPlaylist"
+                  "checkboxOverrideAddPlaylist",
+                  "checkboxOverrideLogin"
                 ],
                 "subgroups": [
                   {
@@ -24198,6 +24283,99 @@
                 ]
               }
             ]
+          },
+          {
+            "key": "desktop:Spotify Login Button",
+            "items": [
+              {
+                "type": "row",
+                "key": "selectLoginIconStyle"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginIconSize"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginIconOffsetX"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginIconOffsetY"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginEdgeOffset"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginOffOpacity"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginOnOpacity"
+              },
+              {
+                "type": "row",
+                "key": "colorLoginIcon"
+              },
+              {
+                "type": "row",
+                "key": "colorLoginOn"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginPanelWidth"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginPanelFontSize"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginPanelOffsetX"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginPanelOffsetY"
+              },
+              {
+                "type": "row",
+                "key": "colorLoginPanelBg"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginPanelBgOpacity"
+              },
+              {
+                "type": "row",
+                "key": "sliderLoginPanelBlur"
+              },
+              {
+                "type": "row",
+                "key": "colorLoginPanelAccent"
+              }
+            ],
+            "rowKeys": [
+              "selectLoginIconStyle",
+              "sliderLoginIconSize",
+              "sliderLoginIconOffsetX",
+              "sliderLoginIconOffsetY",
+              "sliderLoginEdgeOffset",
+              "sliderLoginOffOpacity",
+              "sliderLoginOnOpacity",
+              "colorLoginIcon",
+              "colorLoginOn",
+              "sliderLoginPanelWidth",
+              "sliderLoginPanelFontSize",
+              "sliderLoginPanelOffsetX",
+              "sliderLoginPanelOffsetY",
+              "colorLoginPanelBg",
+              "sliderLoginPanelBgOpacity",
+              "sliderLoginPanelBlur",
+              "colorLoginPanelAccent"
+            ],
+            "subgroups": []
           }
         ]
       },
@@ -29803,6 +29981,15 @@
                 {
                   "type": "group",
                   "section": {
+                    "key": "mobile:Add To Playlist",
+                    "items": [],
+                    "rowKeys": [],
+                    "subgroups": []
+                  }
+                },
+                {
+                  "type": "group",
+                  "section": {
                     "key": "mobile:Global Override",
                     "items": [
                       {
@@ -29901,6 +30088,10 @@
                       {
                         "type": "row",
                         "key": "checkboxMobileOverrideAddPlaylist"
+                      },
+                      {
+                        "type": "row",
+                        "key": "checkboxMobileOverrideLogin"
                       }
                     ],
                     "rowKeys": [
@@ -29917,7 +30108,8 @@
                       "sliderMobileGlobalOverrideOpacity",
                       "sliderMobileGlobalOverrideOnOpacity",
                       "checkboxMobileOverrideSearch",
-                      "checkboxMobileOverrideAddPlaylist"
+                      "checkboxMobileOverrideAddPlaylist",
+                      "checkboxMobileOverrideLogin"
                     ],
                     "subgroups": [
                       {
@@ -31349,6 +31541,12 @@
                   ]
                 },
                 {
+                  "key": "mobile:Add To Playlist",
+                  "items": [],
+                  "rowKeys": [],
+                  "subgroups": []
+                },
+                {
                   "key": "mobile:Global Override",
                   "items": [
                     {
@@ -31447,6 +31645,10 @@
                     {
                       "type": "row",
                       "key": "checkboxMobileOverrideAddPlaylist"
+                    },
+                    {
+                      "type": "row",
+                      "key": "checkboxMobileOverrideLogin"
                     }
                   ],
                   "rowKeys": [
@@ -31463,7 +31665,8 @@
                     "sliderMobileGlobalOverrideOpacity",
                     "sliderMobileGlobalOverrideOnOpacity",
                     "checkboxMobileOverrideSearch",
-                    "checkboxMobileOverrideAddPlaylist"
+                    "checkboxMobileOverrideAddPlaylist",
+                    "checkboxMobileOverrideLogin"
                   ],
                   "subgroups": [
                     {
@@ -32400,7 +32603,7 @@
           {
             "type": "group",
             "section": {
-              "key": "mobile:Add To Playlist",
+              "key": "mobile:Spotify Login Button",
               "items": [],
               "rowKeys": [],
               "subgroups": []
@@ -34926,6 +35129,15 @@
               {
                 "type": "group",
                 "section": {
+                  "key": "mobile:Add To Playlist",
+                  "items": [],
+                  "rowKeys": [],
+                  "subgroups": []
+                }
+              },
+              {
+                "type": "group",
+                "section": {
                   "key": "mobile:Global Override",
                   "items": [
                     {
@@ -35024,6 +35236,10 @@
                     {
                       "type": "row",
                       "key": "checkboxMobileOverrideAddPlaylist"
+                    },
+                    {
+                      "type": "row",
+                      "key": "checkboxMobileOverrideLogin"
                     }
                   ],
                   "rowKeys": [
@@ -35040,7 +35256,8 @@
                     "sliderMobileGlobalOverrideOpacity",
                     "sliderMobileGlobalOverrideOnOpacity",
                     "checkboxMobileOverrideSearch",
-                    "checkboxMobileOverrideAddPlaylist"
+                    "checkboxMobileOverrideAddPlaylist",
+                    "checkboxMobileOverrideLogin"
                   ],
                   "subgroups": [
                     {
@@ -36472,6 +36689,12 @@
                 ]
               },
               {
+                "key": "mobile:Add To Playlist",
+                "items": [],
+                "rowKeys": [],
+                "subgroups": []
+              },
+              {
                 "key": "mobile:Global Override",
                 "items": [
                   {
@@ -36570,6 +36793,10 @@
                   {
                     "type": "row",
                     "key": "checkboxMobileOverrideAddPlaylist"
+                  },
+                  {
+                    "type": "row",
+                    "key": "checkboxMobileOverrideLogin"
                   }
                 ],
                 "rowKeys": [
@@ -36586,7 +36813,8 @@
                   "sliderMobileGlobalOverrideOpacity",
                   "sliderMobileGlobalOverrideOnOpacity",
                   "checkboxMobileOverrideSearch",
-                  "checkboxMobileOverrideAddPlaylist"
+                  "checkboxMobileOverrideAddPlaylist",
+                  "checkboxMobileOverrideLogin"
                 ],
                 "subgroups": [
                   {
@@ -37508,7 +37736,7 @@
             ]
           },
           {
-            "key": "mobile:Add To Playlist",
+            "key": "mobile:Spotify Login Button",
             "items": [],
             "rowKeys": [],
             "subgroups": []
@@ -41293,6 +41521,15 @@
                 {
                   "type": "group",
                   "section": {
+                    "key": "landscape:Add To Playlist",
+                    "items": [],
+                    "rowKeys": [],
+                    "subgroups": []
+                  }
+                },
+                {
+                  "type": "group",
+                  "section": {
                     "key": "landscape:Global Override",
                     "items": [
                       {
@@ -41391,6 +41628,10 @@
                       {
                         "type": "row",
                         "key": "checkboxLandscapeOverrideAddPlaylist"
+                      },
+                      {
+                        "type": "row",
+                        "key": "checkboxLandscapeOverrideLogin"
                       }
                     ],
                     "rowKeys": [
@@ -41407,7 +41648,8 @@
                       "sliderLandscapeGlobalOverrideOpacity",
                       "sliderLandscapeGlobalOverrideOnOpacity",
                       "checkboxLandscapeOverrideSearch",
-                      "checkboxLandscapeOverrideAddPlaylist"
+                      "checkboxLandscapeOverrideAddPlaylist",
+                      "checkboxLandscapeOverrideLogin"
                     ],
                     "subgroups": [
                       {
@@ -42839,6 +43081,12 @@
                   ]
                 },
                 {
+                  "key": "landscape:Add To Playlist",
+                  "items": [],
+                  "rowKeys": [],
+                  "subgroups": []
+                },
+                {
                   "key": "landscape:Global Override",
                   "items": [
                     {
@@ -42937,6 +43185,10 @@
                     {
                       "type": "row",
                       "key": "checkboxLandscapeOverrideAddPlaylist"
+                    },
+                    {
+                      "type": "row",
+                      "key": "checkboxLandscapeOverrideLogin"
                     }
                   ],
                   "rowKeys": [
@@ -42953,7 +43205,8 @@
                     "sliderLandscapeGlobalOverrideOpacity",
                     "sliderLandscapeGlobalOverrideOnOpacity",
                     "checkboxLandscapeOverrideSearch",
-                    "checkboxLandscapeOverrideAddPlaylist"
+                    "checkboxLandscapeOverrideAddPlaylist",
+                    "checkboxLandscapeOverrideLogin"
                   ],
                   "subgroups": [
                     {
@@ -43890,7 +44143,7 @@
           {
             "type": "group",
             "section": {
-              "key": "landscape:Add To Playlist",
+              "key": "landscape:Spotify Login Button",
               "items": [],
               "rowKeys": [],
               "subgroups": []
@@ -46416,6 +46669,15 @@
               {
                 "type": "group",
                 "section": {
+                  "key": "landscape:Add To Playlist",
+                  "items": [],
+                  "rowKeys": [],
+                  "subgroups": []
+                }
+              },
+              {
+                "type": "group",
+                "section": {
                   "key": "landscape:Global Override",
                   "items": [
                     {
@@ -46514,6 +46776,10 @@
                     {
                       "type": "row",
                       "key": "checkboxLandscapeOverrideAddPlaylist"
+                    },
+                    {
+                      "type": "row",
+                      "key": "checkboxLandscapeOverrideLogin"
                     }
                   ],
                   "rowKeys": [
@@ -46530,7 +46796,8 @@
                     "sliderLandscapeGlobalOverrideOpacity",
                     "sliderLandscapeGlobalOverrideOnOpacity",
                     "checkboxLandscapeOverrideSearch",
-                    "checkboxLandscapeOverrideAddPlaylist"
+                    "checkboxLandscapeOverrideAddPlaylist",
+                    "checkboxLandscapeOverrideLogin"
                   ],
                   "subgroups": [
                     {
@@ -47962,6 +48229,12 @@
                 ]
               },
               {
+                "key": "landscape:Add To Playlist",
+                "items": [],
+                "rowKeys": [],
+                "subgroups": []
+              },
+              {
                 "key": "landscape:Global Override",
                 "items": [
                   {
@@ -48060,6 +48333,10 @@
                   {
                     "type": "row",
                     "key": "checkboxLandscapeOverrideAddPlaylist"
+                  },
+                  {
+                    "type": "row",
+                    "key": "checkboxLandscapeOverrideLogin"
                   }
                 ],
                 "rowKeys": [
@@ -48076,7 +48353,8 @@
                   "sliderLandscapeGlobalOverrideOpacity",
                   "sliderLandscapeGlobalOverrideOnOpacity",
                   "checkboxLandscapeOverrideSearch",
-                  "checkboxLandscapeOverrideAddPlaylist"
+                  "checkboxLandscapeOverrideAddPlaylist",
+                  "checkboxLandscapeOverrideLogin"
                 ],
                 "subgroups": [
                   {
@@ -48998,7 +49276,7 @@
             ]
           },
           {
-            "key": "landscape:Add To Playlist",
+            "key": "landscape:Spotify Login Button",
             "items": [],
             "rowKeys": [],
             "subgroups": []
@@ -49761,6 +50039,7 @@
     "desktop:Starting Timeline Span Curve": true,
     "desktop:Scrubbing": false,
     "desktop:Scroll To Zoom": false,
+    "desktop:Spotify Login Button": false,
     "desktop:Scrub Audio": true,
     "desktop:New Group (2)": true,
     "desktop:Spotify Handoff": true,
@@ -49860,6 +50139,7 @@
     "mobile:Search Button": false,
     "mobile:Song Timeline": true,
     "mobile:Song Timeline Animation": true,
+    "mobile:Add To Playlist": false,
     "mobile:Global Override": true,
     "mobile:Standard Button Animation": true,
     "mobile:Background": true,
@@ -49879,7 +50159,7 @@
     "mobile:Starting Timeline Span Curve": true,
     "mobile:Scrubbing": false,
     "mobile:Scroll To Zoom": false,
-    "mobile:Add To Playlist": false,
+    "mobile:Spotify Login Button": false,
     "mobile:Scrub Audio": true,
     "mobile:New Group (2)": true,
     "mobile:Spotify Handoff": true,
@@ -49979,6 +50259,7 @@
     "landscape:Search Button": false,
     "landscape:Song Timeline": false,
     "landscape:Song Timeline Animation": false,
+    "landscape:Add To Playlist": false,
     "landscape:Global Override": false,
     "landscape:Standard Button Animation": false,
     "landscape:Background": false,
@@ -49998,7 +50279,7 @@
     "landscape:Starting Timeline Span Curve": false,
     "landscape:Scrubbing": false,
     "landscape:Scroll To Zoom": false,
-    "landscape:Add To Playlist": false,
+    "landscape:Spotify Login Button": false,
     "landscape:Scrub Audio": false,
     "landscape:New Group (2)": false,
     "landscape:Spotify Handoff": false,
@@ -50931,7 +51212,11 @@
     "checkboxMobileOverrideAddPlaylist": null,
     "mobile:Add To Playlist": null,
     "checkboxLandscapeOverrideAddPlaylist": null,
-    "landscape:Add To Playlist": null
+    "landscape:Add To Playlist": null,
+    "checkboxMobileOverrideLogin": null,
+    "mobile:Spotify Login Button": null,
+    "checkboxLandscapeOverrideLogin": null,
+    "landscape:Spotify Login Button": null
   },
   "devTextOverridesManual": [
     "desktop:UI Layout",
@@ -52046,6 +52331,25 @@
             }
           },
           "typography": {},
+          "icon": {}
+        },
+        "contexts": {
+          "mobilePortrait": {
+            "enabled": true,
+            "overrides": {}
+          },
+          "mobileLandscape": {
+            "enabled": true,
+            "overrides": {}
+          }
+        }
+      },
+      "spxLogin": {
+        "layout": {
+          "position": {
+            "mode": "flow",
+            "parent": "spxApp"
+          },
           "icon": {}
         },
         "contexts": {
