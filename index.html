@@ -185,6 +185,9 @@
     <!-- PROJECT: your own game content goes below this block. -->
 
 
+    <!-- Dev only: opens the listening test page (live audio capture test). -->
+    <a id="spxListenLink" href="listen-test.html?dev=1" style="display:none;position:fixed;left:8px;bottom:8px;z-index:99990;padding:6px 10px;border-radius:8px;background:rgba(20,22,30,.85);color:#fff;font:12px system-ui,sans-serif;text-decoration:none">Listening test</a>
+    <script>if (document.documentElement.classList.contains("dev-mode")) document.getElementById("spxListenLink").style.display = "block";</script>
     <script type="module" src="src/main.js?v=4"></script>
     <script src="src/devpanel/buttonIconNames.js?v=4"></script>
     <script src="src/devpanel/extraIconNames.js?v=4"></script>

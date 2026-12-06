@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Listening test (dev only)</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0b0d12; color: #e8ebf2; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 1.15rem; margin: 4px 0 2px; }
+  .sub { color: #8b93a7; margin: 0 0 12px; font-size: .85rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  button { flex: 1 1 140px; min-height: 48px; padding: 10px 14px; border: 0; border-radius: 10px; background: #2b6df0; color: #fff; font: inherit; font-weight: 600; touch-action: manipulation; cursor: pointer; }
+  button.alt { background: #1f9d6b; }
+  button.stop { background: #444b5c; }
+  button:disabled { opacity: .4; cursor: default; }
+  .card { background: #151922; border: 1px solid #232938; border-radius: 12px; padding: 10px; margin: 10px 0; }
+  canvas { display: block; width: 100%; background: #0e1118; border-radius: 8px; touch-action: none; }
+  #spec { height: 180px; } #wave { height: 70px; margin-top: 8px; }
+  .bands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .band { background: #0e1118; border-radius: 8px; padding: 6px 8px; font-size: .8rem; color: #8b93a7; }
+  .meter { height: 10px; background: #232938; border-radius: 5px; margin-top: 4px; overflow: hidden; }
+  .meter > i { display: block; height: 100%; width: 0; background: #2b6df0; }
+  .band:nth-child(2) .meter > i { background: #1f9d6b; } .band:nth-child(3) .meter > i { background: #e0a82e; }
+  #beat { width: 22px; height: 22px; border-radius: 50%; background: #333a4d; display: inline-block; vertical-align: middle; transition: background .08s, transform .08s; }
+  #beat.on { background: #ff4d6d; transform: scale(1.35); }
+  #status { white-space: pre-wrap; font-size: .85rem; }
+  .ok { color: #5ee0a0; } .warn { color: #ffd166; } .bad { color: #ff7a8a; }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  td { padding: 3px 4px; border-top: 1px solid #232938; } td:first-child { color: #8b93a7; width: 46%; }
+  #gate { display: none; }
+  html.not-dev #app { display: none; } html.not-dev #gate { display: block; }
+  a { color: #7fb0ff; }
+</style>
+<script>
+  (function () {
+    var ok = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1' ||
+      new URLSearchParams(location.search).get('dev') === '1';
+    if (!ok) document.documentElement.classList.add('not-dev');
+  })();
+</script>
+</head>
+<body>
+<div id="gate" class="card">This page is for development only. Add <code>?dev=1</code> to the address to use it, or go back to the <a href="./">app</a>.</div>
+<div id="app">
+  <h1>Listening test</h1>
+  <p class="sub">Play music in another app or tab, press a button, and watch whether the bars move. Nothing is recorded or sent anywhere.</p>
+
+  <div class="row">
+    <button id="bSys" class="alt">Listen to system / tab audio</button>
+    <button id="bMic">Listen with the microphone</button>
+    <button id="bStop" class="stop" disabled>Stop</button>
+  </div>
+
+  <div class="card"><div id="status">Checking this browser…</div></div>
+
+  <div class="card">
+    <canvas id="spec" aria-label="Frequency bars"></canvas>
+    <canvas id="wave" aria-label="Waveform"></canvas>
+    <div class="bands">
+      <div class="band">Bass<div class="meter"><i id="mBass"></i></div></div>
+      <div class="band">Mids<div class="meter"><i id="mMid"></i></div></div>
+      <div class="band">Treble<div class="meter"><i id="mTre"></i></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <table>
+      <tr><td>Beat</td><td><span id="beat"></span> &nbsp;<span id="bpm">-</span></td></tr>
+      <tr><td>Loudness (RMS)</td><td id="rms">-</td></tr>
+      <tr><td>Source</td><td id="src">-</td></tr>
+      <tr><td>Sample rate</td><td id="sr">-</td></tr>
+      <tr><td>Audio tracks heard</td><td id="trk">-</td></tr>
+      <tr><td>Silent for</td><td id="sil">-</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var statusEl = $('status'), bSys = $('bSys'), bMic = $('bMic'), bStop = $('bStop');
+  var ctx = null, analyser = null, stream = null, srcNode = null, raf = 0, mode = '';
+  var freq = null, wave = null;
+  var lastLoud = 0, startedAt = 0, heard = false;
+  var avgE = 0, beatTimes = [], lastBeat = 0, beatOn = 0;
+
+  function say(msg, cls) { statusEl.className = cls || ''; statusEl.textContent = msg; }
+
+  // ---- what can this browser do? ----
+  var md = navigator.mediaDevices;
+  var canMic = !!(md && md.getUserMedia);
+  var canSys = !!(md && md.getDisplayMedia);
+  var secure = window.isSecureContext;
+  var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  (function report() {
+    var lines = [];
+    if (!secure) lines.push('Not a secure page (needs https or localhost): audio capture will be refused.');
+    lines.push('Microphone: ' + (canMic ? 'available' : 'not available here'));
+    lines.push('System / tab audio: ' + (canSys && !mobile ? 'available (desktop Chrome / Edge hear it; Firefox and Safari usually do not)' : 'not available on this device. Use the microphone.'));
+    say(lines.join('\n'), secure ? '' : 'bad');
+    if (!canSys || mobile) bSys.disabled = true;
+    if (!canMic) bMic.disabled = true;
+  })();
+
+  // ---- start / stop ----
+  async function start(kind) {
+    stop(true);
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC();                       // created inside the click, so iOS allows it
+      if (ctx.state === 'suspended') await ctx.resume();
+      if (kind === 'sys') {
+        // Chrome needs video:true to show the picker; tick "Share tab audio" / "Share system audio" in it.
+        stream = await md.getDisplayMedia({ video: true, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+        stream.getVideoTracks().forEach(function (t) { t.stop(); });  // the picture is not needed
+        if (!stream.getAudioTracks().length) {
+          say('The share had no audio. Pick a browser tab (or the whole screen on Windows) and tick "Share tab audio" / "Share system audio" in the picker.', 'bad');
+          stop(true); return;
+        }
+        mode = 'System / tab audio';
+      } else {
+        // Music wants the raw signal: switch off the voice clean-up that would squash it.
+        stream = await md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 2 } });
+        mode = 'Microphone';
+      }
+      var audioTracks = stream.getAudioTracks();
+      audioTracks.forEach(function (t) { t.addEventListener('ended', function () { say('The audio source ended.', 'warn'); stop(); }); });
+      srcNode = ctx.createMediaStreamSource(stream);
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.5;
+      srcNode.connect(analyser);            // not connected to the speakers: no feedback loop
+      freq = new Uint8Array(analyser.frequencyBinCount);
+      wave = new Uint8Array(analyser.fftSize);
+      startedAt = lastLoud = performance.now(); heard = false;
+      avgE = 0; beatTimes = []; lastBeat = 0;
+      $('src').textContent = mode; $('sr').textContent = ctx.sampleRate + ' Hz';
+      $('trk').textContent = audioTracks.length + ' (' + (audioTracks[0].label || 'unnamed') + ')';
+      bStop.disabled = false;
+      say('Listening: ' + mode + '. Start some music.', 'ok');
+      loop();
+    } catch (e) {
+      var n = e && e.name;
+      var msg = n === 'NotAllowedError' ? 'Permission was refused or the picker was closed.' :
+                n === 'NotFoundError' ? 'No microphone / audio source was found.' :
+                n === 'NotReadableError' ? 'The audio device is busy or blocked by the system.' :
+                (e && e.message) || String(e);
+      say('Could not start: ' + msg + (n ? ' (' + n + ')' : ''), 'bad');
+      stop(true);
+    }
+  }
+  function stop(quiet) {
+    cancelAnimationFrame(raf); raf = 0;
+    try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    try { if (ctx && ctx.state !== 'closed') ctx.close(); } catch (e) {}
+    stream = ctx = analyser = srcNode = null; mode = '';
+    bStop.disabled = true;
+    if (!quiet) say('Stopped.', '');
+  }
+  bSys.addEventListener('click', function () { start('sys'); });
+  bMic.addEventListener('click', function () { start('mic'); });
+  bStop.addEventListener('click', function () { stop(); });
+  document.addEventListener('visibilitychange', function () { if (ctx && ctx.state === 'suspended') ctx.resume(); });
+
+  // ---- drawing ----
+  var spec = $('spec'), wv = $('wave'), sg = spec.getContext('2d'), wg = wv.getContext('2d');
+  function fit(c) {
+    var d = Math.min(2, window.devicePixelRatio || 1), r = c.getBoundingClientRect();
+    var w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  }
+  window.addEventListener('resize', function () { fit(spec); fit(wv); });
+  fit(spec); fit(wv);
+
+  function band(lo, hi) {                     // average level (0-1) between two frequencies
+    var nyq = ctx.sampleRate / 2, n = freq.length;
+    var a = Math.max(0, Math.floor(lo / nyq * n)), b = Math.min(n - 1, Math.ceil(hi / nyq * n)), s = 0;
+    for (var i = a; i <= b; i++) s += freq[i];
+    return s / ((b - a + 1) * 255);
+  }
+
+  function loop() {
+    raf = requestAnimationFrame(loop);
+    if (!analyser) return;
+    var now = performance.now();
+    analyser.getByteFrequencyData(freq);
+    analyser.getByteTimeDomainData(wave);
+
+    // spectrum: 48 log-spaced bars from 30 Hz to 16 kHz
+    fit(spec); fit(wv);
+    var W = spec.width, H = spec.height, bars = 48, bw = W / bars, nyq = ctx.sampleRate / 2;
+    sg.clearRect(0, 0, W, H);
+    for (var i = 0; i < bars; i++) {
+      var lo = 30 * Math.pow(16000 / 30, i / bars), hi = 30 * Math.pow(16000 / 30, (i + 1) / bars);
+      var v = band(lo, Math.max(hi, lo + nyq / freq.length));
+      sg.fillStyle = 'hsl(' + (220 - i * 3.2) + ',85%,' + (38 + v * 28) + '%)';
+      var bh = Math.max(2, v * H);
+      sg.fillRect(i * bw + 1, H - bh, bw - 2, bh);
+    }
+    // waveform
+    var ww = wv.width, wh = wv.height; wg.clearRect(0, 0, ww, wh);
+    wg.strokeStyle = '#6ea0ff'; wg.lineWidth = Math.max(1, wh / 70); wg.beginPath();
+    var sumSq = 0;
+    for (var j = 0; j < wave.length; j++) {
+      var s = (wave[j] - 128) / 128; sumSq += s * s;
+      var x = j / (wave.length - 1) * ww, y = wh / 2 + s * wh / 2;
+      j ? wg.lineTo(x, y) : wg.moveTo(x, y);
+    }
+    wg.stroke();
+    var rms = Math.sqrt(sumSq / wave.length);
+
+    // bands + beat (a bass-energy jump over its running average)
+    var bass = band(30, 150), mid = band(150, 2000), tre = band(2000, 12000);
+    $('mBass').style.width = Math.min(100, bass * 130) + '%';
+    $('mMid').style.width = Math.min(100, mid * 160) + '%';
+    $('mTre').style.width = Math.min(100, tre * 220) + '%';
+    var e = bass;
+    if (e > avgE * 1.35 + 0.04 && now - lastBeat > 280) {
+      if (lastBeat) { beatTimes.push(now - lastBeat); if (beatTimes.length > 12) beatTimes.shift(); }
+      lastBeat = now; beatOn = now;
+    }
+    avgE = avgE * 0.9 + e * 0.1;
+    $('beat').classList.toggle('on', now - beatOn < 110);
+    if (beatTimes.length >= 4) {
+      var sorted = beatTimes.slice().sort(function (a, b) { return a - b; }), med = sorted[sorted.length >> 1];
+      var bpm = 60000 / med; while (bpm < 70) bpm *= 2; while (bpm > 180) bpm /= 2;
+      $('bpm').textContent = '~' + Math.round(bpm) + ' BPM (rough guess)';
+    }
+
+    // silence check
+    $('rms').textContent = rms.toFixed(3);
+    if (rms > 0.004) lastLoud = now;
+    var quiet = (now - lastLoud) / 1000;
+    $('sil').textContent = quiet < 0.5 ? 'no' : quiet.toFixed(1) + ' s';
+    if (quiet > 4) {
+      heard = false;
+      say(mode === 'Microphone'
+        ? 'Listening, but hearing silence. Play music out loud (headphones will not work) and check the microphone is not muted.'
+        : 'Connected, but the audio is silent. Check that music is playing in the tab or app you shared, and that "Share audio" was ticked. A protected player may be delivering silence.', 'warn');
+    } else if (quiet < 0.5 && !heard) {
+      heard = true; say('Hearing sound from: ' + mode + '.', 'ok');
+    }
+  }
+})();
+</script>
+</body>
+</html>
