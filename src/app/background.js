@@ -202,9 +202,21 @@ export function createBackground({ canvas, prevCanvas, coverEl, coverImg, getPal
             if (coverImg.complete && coverImg.naturalWidth) {
                 const s = Math.max(w / coverImg.naturalWidth, h / coverImg.naturalHeight) * setting('sliderBlurScale');
                 const iw = coverImg.naturalWidth * s, ih = coverImg.naturalHeight * s;
+                if (window.__spxIsWebKit || !('filter' in ctx)) {
+                    // No canvas blur here (Safari / iPhone): shrink the cover to a few pixels and stretch it back
+                    // with smoothing, which blurs it by about the same amount (radius ~ one shrunk pixel).
+                    const r = Math.max(1, setting('sliderBlurRadius'));
+                    const sw = Math.max(2, Math.round(iw / r)), sh = Math.max(2, Math.round(ih / r));
+                    const tmp = document.createElement('canvas'); tmp.width = sw; tmp.height = sh;
+                    const tc = tmp.getContext('2d'); tc.imageSmoothingQuality = 'high';
+                    tc.drawImage(coverImg, 0, 0, sw, sh);
+                    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(tmp, (w - iw) / 2 + (setting('sliderBlurOffsetX') / 100) * w, (h - ih) / 2 + (setting('sliderBlurOffsetY') / 100) * h, iw, ih);
+                } else {
                 ctx.filter = `blur(${setting('sliderBlurRadius')}px)`;
                 ctx.drawImage(coverImg, (w - iw) / 2 + (setting('sliderBlurOffsetX') / 100) * w, (h - ih) / 2 + (setting('sliderBlurOffsetY') / 100) * h, iw, ih);
                 ctx.filter = 'none';
+                }
             }
             ctx.fillStyle = `rgba(0,0,0,${setting('sliderBlurDarken')})`; ctx.fillRect(0, 0, w, h);
         } else if (mode === 'palette') {

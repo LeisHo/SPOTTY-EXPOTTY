@@ -32,6 +32,12 @@ import { createFilter } from './app/filter.js';
 import { createSearch } from './app/search.js';
 import { createBgAnimation } from './app/bgAnimation.js';
 
+// Safari / every iPhone browser (WebKit): CSS anchor positioning placed the text lines off-centre and
+// canvas ctx.filter blur is not honoured, so use the engine's measured-px fallback and a manual blur.
+window.__spxIsWebKit = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+  (navigator.vendor === 'Apple Computer, Inc.' && !/Chrome|Chromium|Edg|Firefox/.test(navigator.userAgent));
+if (window.__spxIsWebKit) window.__uiForceAnchorFallback = true;
+
 // The Inspector's Font select lists the same fonts as the dev panel's "Font For All Text" (index.html loads them from Google Fonts). The engine's own list was ordinary system fonts.
 // 'inherit' (first, the default) follows that dev-panel font. Set before any element is registered, so validation and the Inspector both see this list.
 FIELDS.fontFamily.values = ['inherit', 'Inter', 'Roboto', 'Montserrat', 'Poppins', 'Lato', 'Raleway', 'Nunito', 'Space Grotesk', 'Oswald', 'Bebas Neue', 'Playfair Display', 'Merriweather', 'Lora', 'DM Serif Display', 'Pacifico', 'Permanent Marker', 'Caveat', 'Orbitron', 'Space Mono'];
