@@ -1600,3 +1600,9 @@ Per workspace-wide CLAUDE.md S13a (corrected same day, direct request: "match th
 - A drag on the title, artist or album is no longer a click on release (the title used to open Spotify); the wheel is ignored while the press is held.
 - Loading screen: the play triangle and previous / next arrows are hidden too.
 - Tested with real drags on a local server with the graph forced in front. Not tested: touch devices, the live site; the wheel block was not confirmed by a test.
+
+2026-12-05 -- iPhone / Safari: unblurred big cover behind the cover, and text lines off-centre
+- A friend's iPhone showed a big sharp copy of the album cover behind everything and the artist / album lines shifted right. Causes (inferred, not seen on a real iPhone): the saved background mode is Blur Cover, which blurs with the canvas filter property that Safari does not apply, so the enlarged cover was drawn unblurred; and Safari's CSS anchor positioning did not place the chained text lines at the cover's centre.
+- Blur Cover now, on Safari / every iPhone browser, shrinks the cover to a few pixels and stretches it back (about the same blur amount). Other browsers keep the canvas blur.
+- On those browsers main.js sets window.__uiForceAnchorFallback, which makes the engine use its measured-pixel placement instead of CSS anchor positioning. Small patch in lib/ui-engine/registry.mjs (supportsCssAnchorPositioning); it must be ported to HTML UI ENGINE before the next re-vendor.
+- Tested: forced the fallback in a 375 px wide Chrome pane with the saved layout: title, artist, album and cover centres were all at 188 px (the screen centre), and the blur background had no hard edges. Not tested on a real iPhone or Safari.
