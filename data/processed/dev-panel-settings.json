@@ -8,6 +8,7 @@
     "sliderClipStartMax": 4.5,
     "checkboxStartAtBuffer": false,
     "sliderClipFadeOut": 500,
+    "sliderClipCrossfade": 2000,
     "checkboxColdStartClips": true,
     "checkboxRandomStartSong": true,
     "checkboxLoopPreview": false,

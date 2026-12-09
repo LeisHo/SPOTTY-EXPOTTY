@@ -44,6 +44,31 @@ function noteReady(p) {
     logEvent('preload', `READY ${p.did}: ${Math.round(p.readyAt - (p.reqAt || p.readyAt))}ms after its URL request (${bufferedEnd(p.audio).toFixed(1)}s buffered); ${ready}/${pool.size} in the pool are ready`);
     checkBatch();
 }
+// ---- "Fade Into Next Clip": the old clip fades out while the new one fades in (logged out only; there are no clips when logged in) ----
+const clipVolume = () => Math.min(1, Math.max(0, setting('sliderScrubVolume'))) * masterVolume;
+// iPhones ignore audio.volume, so a fade there would just be both clips at full volume: no crossfade on them.
+const CAN_FADE = (() => { try { const a = new Audio(); a.volume = 0.5; return a.volume === 0.5; } catch (e) { return false; } })();
+const crossfadeMs = () => (CAN_FADE ? Math.max(0, setting('sliderClipCrossfade') || 0) : 0);
+const tails = new Set(); // old clips still fading out
+const MAX_TAILS = 2;     // a fast scrub would otherwise stack one tail per song passed
+// Ramp one clip's volume over ms (equal-power curve); the target is read each step, so the volume control still works mid-fade.
+function ramp(p, ms, up, done) {
+    clearInterval(p.fade);
+    const t0 = performance.now(), from = up ? 0 : p.audio.volume;
+    p.fade = setInterval(() => {
+        const k = Math.min(1, (performance.now() - t0) / ms);
+        p.audio.volume = Math.min(1, Math.max(0, up ? clipVolume() * Math.sin(k * Math.PI / 2) : from * Math.cos(k * Math.PI / 2)));
+        if (k >= 1) { clearInterval(p.fade); p.fade = 0; if (done) done(); }
+    }, 20);
+}
+function endTail(p) { clearInterval(p.fade); p.fade = 0; tails.delete(p); p.audio.pause(); }
+function endAllTails() { [...tails].forEach(endTail); }
+function fadeToTail(p, ms) {
+    tails.add(p);
+    while (tails.size > MAX_TAILS) endTail(tails.values().next().value);
+    ramp(p, ms, false, () => endTail(p));
+}
+
 export function setMasterVolume(v) {
     masterVolume = Math.min(1, Math.max(0, v));
     if (current) current.audio.volume = Math.min(1, Math.max(0, setting('sliderScrubVolume'))) * masterVolume; // live, on the clip playing now
@@ -52,7 +77,7 @@ export function setMasterVolume(v) {
 let clipStateHandler = null, clipEndedHandler = null;
 export const onClipState = fn => { clipStateHandler = fn; };
 export const setOnClipEnded = fn => { clipEndedHandler = fn; };
-export function pauseClip() { if (current && !current.audio.paused) { current.audio.pause(); return true; } return false; }
+export function pauseClip() { endAllTails(); if (current && !current.audio.paused) { current.audio.pause(); return true; } return false; }
 export function resumeClip() { if (current && current.audio.paused) { current.audio.play().catch(() => {}); return true; } return false; }
 export function isUnlocked() { return unlocked; }
 
@@ -84,6 +109,7 @@ const bufferedEnd = a => (a.buffered.length ? a.buffered.end(a.buffered.length -
 const MIN_BUFFERED_S = 2;
 
 function drop(p) {
+    tails.delete(p);
     clearInterval(p.fade);
     p.audio.pause();
     unregisterClip(p.audio);
@@ -103,8 +129,17 @@ function entry(did) {
         p = { did, audio, dead: false, urlAt: 0, fade: 0 };
         pool.set(did, p);
         ['play', 'pause', 'playing'].forEach(ev => audio.addEventListener(ev, () => { if (clipStateHandler) clipStateHandler(); }));
+        // With a crossfade on, the next song has to start before this clip runs out, not after it.
+        audio.addEventListener('timeupdate', () => {
+            const x = crossfadeMs();
+            if (!x || current !== p || p.endFired || audio.paused || !clipEndedHandler || setting('checkboxLoopPreview') || !isFinite(audio.duration)) return;
+            if (audio.duration - audio.currentTime > x / 1000) return;
+            p.endFired = true;
+            logEvent('playback', `CLIP nearly over ${did}: moving on so the next one can fade in`);
+            if (!clipEndedHandler()) p.endFired = false;
+        });
         audio.addEventListener('ended', () => {
-            if (current !== p) return;
+            if (current !== p || p.endFired) return;
             logEvent('playback', `CLIP ended ${did}`);
             if (clipEndedHandler && clipEndedHandler()) return;
             try { audio.currentTime = 0; audio.play().catch(() => {}); logEvent('playback', `CLIP loops ${did}`); } catch (e) { /* not seekable */ }
@@ -146,6 +181,7 @@ export async function preload(dids) {
     const want = previewClipsOn() ? [...new Set(dids.filter(Boolean))] : [];
     const keep = new Set(want);
     if (current) keep.add(current.did);
+    tails.forEach(p => keep.add(p.did));
     let evicted = 0;
     [...pool.values()].forEach(p => { if (!keep.has(p.did)) { drop(p); evicted++; } });
     if (batch && !batch.done) logEvent('preload', `BATCH #${batch.n} superseded: ${batch.want.filter(isReady).length}/${batch.want.length} were ready ${Math.round(performance.now() - batch.t0)}ms after it was requested`);
@@ -168,6 +204,7 @@ export const clipIsPlaying = () => !!(current && current.audio && !current.audio
 // fadeOverrideMs: fade the clip out over this long instead of the "Clip Fade Out" setting (the handoff crossfade uses it).
 export function stopClip(fadeOverrideMs) {
     token++;
+    endAllTails(); // a real stop (pause, login, mute) silences everything
     if (!current) return;
     const p = current;
     current = null;
@@ -187,21 +224,28 @@ export function stopClip(fadeOverrideMs) {
 // Start a clip from a random point inside it. Returns 'playing' | 'pending' |
 // 'skipped' (no clip for this song, or cold start disabled and not preloaded).
 export function playClip(did, fromStart = false) { // fromStart: a deliberate song change (Next / Last / shuffle / song end) plays the clip from 0:00 instead of a random start
-    stopClip();
+    const x = crossfadeMs();
+    // Crossfading: the old clip keeps playing until the new one is ready, then they overlap. Otherwise it stops now.
+    if (x && current && !current.audio.paused) token++; else stopClip();
+    const skip = () => { if (current) { const old = current; current = null; token++; if (x && !old.audio.paused) fadeToTail(old, x); else old.audio.pause(); } return 'skipped'; };
     const reqAt = performance.now();
     // Play Preview Clips off: only the Spotify song plays, once logged in. Not logged in, the preview always plays.
     const previewOn = previewClipsOn();
-    if (!unlocked || !did || !setting('checkboxScrubAudioEnabled') || !previewOn) { logEvent('playback', `CLIP skipped (${!unlocked ? 'sound not unlocked yet' : !did ? 'this song has no clip' : 'scrub audio is off'})`); return 'skipped'; }
+    if (!unlocked || !did || !setting('checkboxScrubAudioEnabled') || !previewOn) { logEvent('playback', `CLIP skipped (${!unlocked ? 'sound not unlocked yet' : !did ? 'this song has no clip' : 'scrub audio is off'})`); if (!previewOn) { stopClip(); return 'skipped'; } return skip(); }
     const known = pool.get(did);
-    if (!known && !setting('checkboxColdStartClips')) { logEvent('playback', `CLIP skipped (${did} was not preloaded and cold starts are off)`); return 'skipped'; }
+    if (!known && !setting('checkboxColdStartClips')) { logEvent('playback', `CLIP skipped (${did} was not preloaded and cold starts are off)`); return skip(); }
     const p = entry(did);
-    if (p.dead) { logEvent('playback', `CLIP skipped (${did} has no clip)`); return 'skipped'; }
+    if (p.dead) { logEvent('playback', `CLIP skipped (${did} has no clip)`); return skip(); }
     const my = token;
     const go = () => {
         if (my !== token) return; // user already scrubbed past this song
         const a = p.audio;
-        clearInterval(p.fade);
-        a.volume = Math.min(1, Math.max(0, setting('sliderScrubVolume'))) * masterVolume;
+        const old = current && current !== p && !current.audio.paused ? current : null;
+        clearInterval(p.fade); p.fade = 0;
+        tails.delete(p);
+        p.endFired = false;
+        if (old && x) { a.volume = 0; fadeToTail(old, x); ramp(p, x, true); }
+        else { if (current && current !== p) current.audio.pause(); a.volume = clipVolume(); }
         const dur = a.duration && isFinite(a.duration) ? a.duration : 30;
         let lo = setting('sliderClipStartMin'), hi = setting('sliderClipStartMax');
         if (hi < lo) [lo, hi] = [hi, lo];
@@ -226,7 +270,7 @@ export function playClip(did, fromStart = false) { // fromStart: a deliberate so
         a.play().catch(err => logEvent('playback', `CLIP play() REJECTED ${did}: ${err && err.name}`));
     };
     if (bufferedEnd(p.audio) >= MIN_BUFFERED_S) { go(); return 'playing'; }
-    if (!setting('checkboxColdStartClips')) { logEvent('playback', `CLIP skipped (${did} not ready and cold starts are off)`); return 'skipped'; }
+    if (!setting('checkboxColdStartClips')) { logEvent('playback', `CLIP skipped (${did} not ready and cold starts are off)`); return skip(); }
     logEvent('playback', `CLIP pending ${did}: ${clipState(did)}; will start once 2s are buffered`);
     const tryGo = () => {
         if (my !== token || bufferedEnd(p.audio) >= MIN_BUFFERED_S) {

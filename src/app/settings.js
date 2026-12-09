@@ -18,6 +18,7 @@ export const DEFAULTS = {
     sliderClipStartMax: 22,
     checkboxStartAtBuffer: true,
     sliderClipFadeOut: 30,
+    sliderClipCrossfade: 0,
     checkboxColdStartClips: true,
     sliderPreloadAhead: 8,
     sliderPreloadBehind: 3,

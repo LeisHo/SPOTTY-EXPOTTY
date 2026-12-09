@@ -8240,6 +8240,7 @@
             { tab, group: 'Scrub Audio', id: 'sliderClipStartMax', type: 'slider', label: 'Clip Start Max (S):', min: 0, max: 28, step: 0.5, value: 22 },
             { tab, group: 'Scrub Audio', id: 'checkboxStartAtBuffer', type: 'checkbox', label: 'Start At Buffer:', value: true },
             { tab, group: 'Scrub Audio', id: 'sliderClipFadeOut', type: 'slider', label: 'Clip Fade Out (Ms):', min: 0, max: 500, step: 5, value: 30 },
+            { tab, group: 'Scrub Audio', id: 'sliderClipCrossfade', type: 'slider', label: 'Fade Into Next Clip (Ms):', min: 0, max: 5000, step: 100, value: 0 },
             { tab, group: 'Scrub Audio', id: 'checkboxColdStartClips', type: 'checkbox', label: 'Play Clips Not Yet Preloaded:', value: true },
             { tab, group: 'Scrub Audio', id: 'checkboxRandomStartSong', type: 'checkbox', label: 'Randomize Starting Song:', value: false },
             { tab, group: 'Scrub Audio', id: 'checkboxLoopPreview', type: 'checkbox', label: 'Loop The Song / Preview When It Ends:', value: true },
